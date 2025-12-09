@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="back-btn" bindtap="navigateBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">接龙历史</view>
+    <view class="header-stats">共{{totalPoems}}句</view>
+  </view>
+
+  <!-- 诗词历史列表 -->
+  <view class="history-content" wx:if="{{poemHistory.length > 0}}">
+    <view
+      class="poem-item"
+      wx:for="{{poemHistory}}"
+      wx:key="id"
+      bindtap="viewPoemDetail"
+      data-poem="{{item}}"
+    >
+      <view class="poem-content">
+        <view class="poem-text">{{item.displayText || item.content}}</view>
+        <view class="poem-pinyin" wx:if="{{item.pinyin}}">{{item.pinyin}}</view>
+      </view>
+
+      <view class="poem-meta">
+        <view class="poem-title">{{item.title}}</view>
+        <view class="poem-author">{{item.authorName}}</view>
+      </view>
+
+      <view class="poem-actions">
+        <view
+          class="action-btn favorite {{item.isFavorited ? 'favorited' : ''}}"
+          bindtap="toggleFavorite"
+          data-poem="{{item}}"
+          data-index="{{index}}"
+          catchtap="true"
+        >
+          <text class="action-icon">{{item.isFavorited ? '❤️' : '🤍'}}</text>
+        </view>
+        <view
+          class="action-btn share"
+          bindtap="onSharePoem"
+          data-poem="{{item}}"
+          catchtap="true"
+        >
+          <text class="action-icon">📤</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <view class="loading-text" wx:if="{{loading}}">加载中...</view>
+      <view class="load-text" wx:else>上拉加载更多</view>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && poemHistory.length > 0}}">
+      <view class="no-more-text">已显示全部历史记录</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{poemHistory.length === 0 && !loading}}">
+    <view class="empty-icon">📜</view>
+    <view class="empty-title">暂无历史记录</view>
+    <view class="empty-desc">开始你的第一局诗词接龙吧！</view>
+    <button class="start-game-btn" bindtap="navigateBack">开始游戏</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading && poemHistory.length === 0}}">
+    <view class="loading-icon">⏳</view>
+    <view class="loading-text">加载中...</view>
+  </view>
+</view>

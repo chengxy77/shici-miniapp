@@ -1,0 +1,649 @@
+/* 诗词对战游戏样式 */
+page {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+  min-height: 100vh;
+}
+
+.container {
+  padding: 40rpx 30rpx;
+  min-height: 100vh;
+}
+
+/* 游戏头部 */
+.game-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.game-title {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  margin-bottom: 10rpx;
+  text-shadow: 0 4rpx 12rpx rgba(0,0,0,0.2);
+}
+
+.game-subtitle {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.9);
+  display: block;
+}
+
+/* 游戏统计 */
+.game-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.3);
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.8);
+}
+
+/* 游戏区域 */
+.game-area {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  overflow: hidden;
+  min-height: 600rpx;
+  position: relative;
+}
+
+/* 开始界面 */
+.start-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 600rpx;
+  padding: 40rpx;
+}
+
+.welcome-text {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  display: block;
+  text-align: center;
+}
+
+.game-desc {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-bottom: 60rpx;
+  display: block;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* 模式选择 */
+.mode-selection {
+  display: flex;
+  gap: 30rpx;
+  margin-bottom: 60rpx;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.mode-item {
+  flex: 1;
+  background: #f8f9fa;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  text-align: center;
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.mode-item.selected {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  border-color: #ff6b9d;
+  transform: scale(1.05);
+}
+
+.mode-item:active {
+  transform: scale(0.98);
+}
+
+.mode-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.mode-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.mode-desc {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  display: block;
+  line-height: 1.4;
+}
+
+.mode-item.selected .mode-title,
+.mode-item.selected .mode-desc {
+  color: #fff;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff8787 100%);
+  color: white;
+  border-radius: 50rpx;
+  padding: 30rpx 80rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(255,107,157,0.3);
+}
+
+.start-btn[disabled] {
+  background: #bdc3c7;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* 对战区域 */
+.battle-arena {
+  padding: 40rpx;
+}
+
+.player-zones {
+  display: flex;
+  align-items: stretch;
+  gap: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.player-zone, .opponent-zone {
+  flex: 1;
+  background: #f8f9fa;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.player-zone.active,
+.opponent-zone.active {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  border-color: #ff6b9d;
+  transform: scale(1.02);
+}
+
+.player-zone.active .player-name,
+.player-zone.active .player-score,
+.opponent-zone.active .player-name,
+.opponent-zone.active .player-score {
+  color: #fff !important;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  position: relative;
+}
+
+.player-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.player-info {
+  flex: 1;
+}
+
+.player-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.player-score {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  display: block;
+}
+
+.turn-indicator {
+  position: absolute;
+  top: -10rpx;
+  right: 10rpx;
+  background: #ff6b9d;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.poem-display {
+  background: rgba(255,255,255,0.8);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  min-height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poem-text {
+  font-size: 32rpx;
+  color: #2c3e50;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* VS分隔符 */
+.vs-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+
+.vs-text {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ff6b9d;
+  text-shadow: 0 2rpx 8rpx rgba(255,107,157,0.3);
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.vs-round {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  display: block;
+}
+
+/* 输入区域 */
+.input-area {
+  background: #f8f9fa;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.input-container {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.poem-input {
+  flex: 1;
+  padding: 20rpx;
+  border: 2rpx solid #e9ecef;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: white;
+}
+
+.poem-input:focus {
+  border-color: #ff6b9d;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff8787 100%);
+  color: white;
+  border-radius: 12rpx;
+  padding: 20rpx 30rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.submit-btn[disabled] {
+  background: #bdc3c7;
+  opacity: 0.6;
+}
+
+.hint-btn {
+  background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+  color: white;
+  border-radius: 12rpx;
+  padding: 20rpx 25rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  border: none;
+  white-space: nowrap;
+  min-width: 140rpx;
+}
+
+.hint-btn[disabled] {
+  background: #bdc3c7;
+  opacity: 0.6;
+}
+
+.input-hint {
+  text-align: center;
+}
+
+.hint-text {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  display: block;
+}
+
+/* AI思考动画 */
+.thinking-animation {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.thinking-text {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.thinking-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #ff6b9d;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* 诗句历史 */
+.poem-history {
+  background: #f8f9fa;
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.history-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.history-scroll {
+  height: 200rpx;
+  border-radius: 12rpx;
+  background: white;
+}
+
+.history-list {
+  padding: 20rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #ecf0f1;
+  line-height: 1.4;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-player {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ff6b9d;
+  margin-right: 15rpx;
+  min-width: 80rpx;
+}
+
+.history-poem {
+  font-size: 26rpx;
+  color: #2c3e50;
+  flex: 1;
+}
+
+/* 结果弹窗 */
+.result-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  margin: 40rpx;
+  max-width: 500rpx;
+  width: 100%;
+}
+
+.result-icon {
+  font-size: 80rpx;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.result-icon.win {
+  animation: bounce 0.5s ease-in-out;
+}
+
+.result-title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.result-stats {
+  margin-bottom: 40rpx;
+}
+
+.final-score {
+  margin-bottom: 20rpx;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.score-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ff6b9d;
+  display: block;
+}
+
+.battle-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.stat-item {
+  font-size: 24rpx;
+  color: #7f8c8d;
+}
+
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-retry, .btn-back {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  color: white;
+}
+
+.btn-retry {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.btn-back {
+  background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+}
+
+/* 加载状态 */
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  margin: 40rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #f1f3f4;
+  border-top: 6rpx solid #ff6b9d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  text-align: center;
+}
+
+/* 错误状态 */
+.error-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  margin: 40rpx;
+  background: rgba(255,245,245,0.95);
+  border-radius: 20rpx;
+  border-bottom: 2rpx solid #fed7d7;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #e53e3e;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .container {
+    padding: 30rpx 20rpx;
+  }
+
+  .game-title {
+    font-size: 60rpx;
+  }
+
+  .game-stats {
+    padding: 20rpx 15rpx;
+  }
+
+  .stat-number {
+    font-size: 40rpx;
+  }
+
+  .player-zones {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+
+  .mode-selection {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+
+  .input-container {
+    flex-direction: column;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,286 @@
+<view class="container">
+  <!-- 顶部状态栏 (占比10%) -->
+  <view class="header" wx:if="{{gameStarted}}">
+    <view class="status-left">
+      <view class="level-info">
+        <text class="level-text">{{difficultyText}}</text>
+        <text class="target-text">目标: {{targetChainCount}}句</text>
+      </view>
+    </view>
+
+    <view class="status-center">
+      <view class="time-info">
+        <view class="timer-bar">
+          <view class="timer-fill" style="width: {{timeProgress}}%"></view>
+        </view>
+        <text class="time-text">{{timeLeft}}秒</text>
+      </view>
+    </view>
+
+    <view class="status-right">
+      <view class="score-info">
+        <text class="score-text">{{score}}分</text>
+        <text class="chain-text">{{chainCount}}句</text>
+      </view>
+      <view class="combo-info" wx:if="{{comboCount > 1}}">
+        <text class="combo-text">{{comboCount}}连击</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心网格区 (占比60%) -->
+  <view class="game-area" wx:if="{{gameStarted}}">
+    <view class="grid-container" style="--grid-cols: {{gridCols}}; --grid-rows: {{gridRows}};">
+      <!-- 网格单元格 -->
+      <view
+        class="grid-cell {{cell.status}}"
+        wx:for="{{gridCells}}"
+        wx:key="index"
+      >
+        <!-- 显示已放置的字符 -->
+        <view wx:if="{{cell.character}}" class="character-display {{cell.status}} {{cell.isFirstPoem ? 'first-poem' : ''}} {{cell.isOverlap ? 'overlap-char' : ''}}">
+          <text class="character-text">{{cell.character}}</text>
+        </view>
+      </view>
+
+      <!-- 显示干扰字块 -->
+      <view
+        class="interference-block"
+        wx:for="{{interferenceBlocks}}"
+        wx:key="id"
+        style="grid-area: {{item.row + 1}} / {{item.col + 1}};"
+      >
+        <text class="interference-text">{{item.character}}</text>
+      </view>
+    </view>
+
+    <!-- 目标字提示 -->
+    <view class="target-character" wx:if="{{targetCharacter && placedPoems.length === 0}}">
+      <text class="target-label">目标字:</text>
+      <text class="target-char">{{targetCharacter}}</text>
+    </view>
+  </view>
+
+  <!-- 游戏开始界面 -->
+  <scroll-view class="start-screen" scroll-y="true" wx:elif="{{!gameStarted}}">
+    <view class="start-content">
+      <view class="start-title">诗词接龙</view>
+      <view class="start-desc">通过汉字重叠连接诗句，从已有诗句的最后一个字作为开头字，形成完整诗词链！</view>
+
+      <!-- 游戏说明 -->
+      <view class="game-instructions">
+        <view class="instruction-title">游戏玩法</view>
+        <view class="instruction-item">🎯 从已有诗句的最后一个字开始接龙</view>
+        <view class="instruction-item">🔗 选择相邻的字块组成新诗句</view>
+        <view class="instruction-item">⏰ 在规定时间内完成目标数量</view>
+        <view class="instruction-item">⭐ 连续正确获得连击加分</view>
+        <view class="instruction-item">❌ 连续错误3次游戏结束</view>
+      </view>
+
+      <!-- 难度选择 -->
+      <view class="difficulty-selector">
+        <view class="difficulty-title">选择难度</view>
+        <view class="difficulty-options">
+          <view
+            class="difficulty-option {{selectedDifficulty === 'easy' ? 'selected' : ''}}"
+            bindtap="selectDifficulty"
+            data-level="easy"
+          >
+            <view class="option-header">
+              <text class="option-icon">🌱</text>
+              <text class="option-text">初级</text>
+            </view>
+            <view class="option-details">
+              <text class="option-desc">9×12网格 | 5-7字诗句 | 唐诗三百首基础篇目</text>
+              <text class="option-target">目标: 5句</text>
+            </view>
+          </view>
+
+          <view
+            class="difficulty-option {{selectedDifficulty === 'medium' ? 'selected' : ''}}"
+            bindtap="selectDifficulty"
+            data-level="medium"
+          >
+            <view class="option-header">
+              <text class="option-icon">🌿</text>
+              <text class="option-text">中级</text>
+            </view>
+            <view class="option-details">
+              <text class="option-desc">12×16网格 | 5-9字诗句 | 唐诗+宋词名句</text>
+              <text class="option-target">目标: 8句</text>
+            </view>
+          </view>
+
+          <view
+            class="difficulty-option {{selectedDifficulty === 'hard' ? 'selected' : ''}}"
+            bindtap="selectDifficulty"
+            data-level="hard"
+          >
+            <view class="option-header">
+              <text class="option-icon">🌳</text>
+              <text class="option-text">高级</text>
+            </view>
+            <view class="option-details">
+              <text class="option-desc">15×20网格 | 5-12字诗句 | 元曲/乐府诗 + 干扰字块</text>
+              <text class="option-target">目标: 12句 + 干扰项</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <button class="start-btn" bindtap="startGame">开始游戏</button>
+    </view>
+  </scroll-view>
+
+  <!-- 操作区 (占比20%) -->
+  <view class="control-area" wx:if="{{gameStarted && !gameEnded}}">
+    <!-- 诗句输入区域 -->
+    <view class="poem-input-area">
+      <!-- 目标字提示 -->
+      <view class="target-display" wx:if="{{targetCharacter}}">
+        <text class="target-label">目标字:</text>
+        <text class="target-char">{{targetCharacter}}</text>
+        <text class="target-desc">第一句必须包含此字</text>
+      </view>
+
+      <!-- 诗句输入框 -->
+      <view class="input-container">
+        <input
+          class="poem-input"
+          placeholder="请输入诗句..."
+          value="{{inputPoem}}"
+          bindinput="onPoemInput"
+          bindconfirm="submitPoem"
+          maxlength="20"
+          adjust-position="{{true}}"
+        />
+        <button class="submit-btn" bindtap="submitPoem">提交</button>
+      </view>
+
+      <!-- 输入提示 -->
+      <view class="input-hints" wx:if="{{inputHints.length > 0}}">
+        <text class="hints-label">可用诗句建议:</text>
+        <view class="hints-list">
+          <text
+            class="hint-item {{item.selected ? 'selected' : ''}}"
+            wx:for="{{inputHints}}"
+            wx:key="index"
+            bindtap="selectHint"
+            data-index="{{index}}"
+          >{{item.text}}</text>
+        </view>
+      </view>
+
+      <!-- 当前输入状态 -->
+      <view class="input-status" wx:if="{{inputStatus}}">
+        <text class="status-text {{inputStatus.type}}">{{inputStatus.message}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能按钮区 (占比10%) -->
+  <view class="function-area" wx:if="{{gameStarted && !gameEnded}}">
+    <button
+      class="func-btn hint-btn {{hintCount <= 0 ? 'disabled' : ''}}"
+      bindtap="useHint"
+      disabled="{{hintCount <= 0}}"
+    >
+      <text class="func-icon">💡</text>
+      <text class="func-text">提示({{hintCount}})</text>
+    </button>
+
+    <button class="func-btn history-btn" bindtap="showHistory">
+      <text class="func-icon">📜</text>
+      <text class="func-text">历史</text>
+    </button>
+
+    <button class="func-btn pause-btn" bindtap="pauseGame">
+      <text class="func-icon">⏸️</text>
+      <text class="func-text">暂停</text>
+    </button>
+  </view>
+
+  <!-- 游戏结束界面 -->
+  <view class="game-over" wx:if="{{gameEnded}}">
+    <view class="result-container">
+      <view class="result-title">{{gameWon ? '🎉 恭喜通关！' : '📖 游戏结束'}}</view>
+
+      <view class="result-score">
+        <text class="score-number">{{score}}</text>
+        <text class="score-unit">分</text>
+      </view>
+
+      <view class="star-rating">
+        <view
+          class="star {{index < starCount ? 'active' : ''}}"
+          wx:for="{{[1, 2, 3]}}"
+          wx:key="*this"
+        >★</view>
+      </view>
+
+      <view class="result-stats">
+        <view class="stat-item">
+          <view class="stat-value">{{chainCount}}</view>
+          <view class="stat-label">接龙诗句</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{gameTime}}</view>
+          <view class="stat-label">用时(秒)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{starCount}}</view>
+          <view class="stat-label">星级评价</view>
+        </view>
+      </view>
+
+      <!-- 成就提示 -->
+      <view class="achievement" wx:if="{{chainCount >= 15}}">
+        <text class="achievement-icon">🏆</text>
+        <text class="achievement-text">达成"最长接龙链"成就！</text>
+      </view>
+
+      <view class="result-buttons">
+        <button class="result-btn primary" bindtap="restartGame">再来一局</button>
+        <button class="result-btn secondary" bindtap="backToMenu">返回首页</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 暂停界面 -->
+  <view class="pause-overlay" wx:if="{{gamePaused}}">
+    <view class="pause-container">
+      <view class="pause-title">⏸️ 游戏暂停</view>
+      <view class="pause-desc">休息一下，调整好状态再继续吧！</view>
+
+      <view class="pause-stats">
+        <view class="pause-stat">
+          <text class="pause-label">当前得分</text>
+          <text class="pause-value">{{score}}分</text>
+        </view>
+        <view class="pause-stat">
+          <text class="pause-label">接龙数量</text>
+          <text class="pause-value">{{chainCount}}句</text>
+        </view>
+        <view class="pause-stat">
+          <text class="pause-label">剩余时间</text>
+          <text class="pause-value">{{timeLeft}}秒</text>
+        </view>
+      </view>
+
+      <view class="pause-buttons">
+        <button class="resume-btn" bindtap="resumeGame">继续游戏</button>
+        <button class="restart-btn" bindtap="restartGame">重新开始</button>
+        <button class="quit-btn" bindtap="quitGame">退出游戏</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示弹窗 -->
+  <view class="hint-modal" wx:if="{{showHintModal}}">
+    <view class="hint-container">
+      <view class="hint-title">💡 智能提示</view>
+      <view class="hint-content">{{hintContent}}</view>
+      <button class="hint-close" bindtap="closeHint">知道了</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,248 @@
+/* ×Í¥™†ò°Uub7 - ìË!W */
+page {
+  background: linear-gradient(135deg, #f8f4e8 0%, #f0ebe0 50%, #e8e6d8 100%);
+  font-family: 'STZhongsong', 'N‡-‹', 'Source Han Serif SC', serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* vèü* */
+.header {
+  background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 50%, #663399 100%);
+  color: white;
+  padding: 30rpx 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8rpx 32rpx rgba(155, 89, 182, 0.3);
+}
+
+.back-btn {
+  padding: 10rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.back-icon {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.header-stats {
+  font-size: 24rpx;
+  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* †ò…¹ */
+.history-content {
+  padding: 20rpx 40rpx;
+}
+
+.poem-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.poem-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+}
+
+.poem-item:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.poem-content {
+  flex: 1;
+  padding-right: 20rpx;
+}
+
+.poem-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+}
+
+.poem-pinyin {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+.poem-meta {
+  text-align: right;
+  margin-right: 20rpx;
+  min-width: 120rpx;
+}
+
+.poem-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #9B59B6;
+  margin-bottom: 6rpx;
+}
+
+.poem-author {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.poem-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.action-btn.favorite {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.action-btn.favorite.favorited {
+  background: rgba(231, 76, 60, 0.2);
+  transform: scale(1.1);
+}
+
+.action-btn.share {
+  background: rgba(52, 152, 219, 0.1);
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+}
+
+.action-icon {
+  font-size: 28rpx;
+}
+
+/*  }ô */
+.load-more, .no-more {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.loading-text, .load-text, .no-more-text {
+  font-size: 28rpx;
+  color: #666;
+  opacity: 0.7;
+}
+
+.load-text {
+  color: #9B59B6;
+}
+
+/* z¶ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.6;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 50rpx;
+  max-width: 400rpx;
+}
+
+.start-game-btn {
+  background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx 60rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(155, 89, 182, 0.3);
+}
+
+.start-game-btn::after {
+  border: none;
+}
+
+/*  }¶ */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+}
+
+.loading-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+  opacity: 0.7;
+}

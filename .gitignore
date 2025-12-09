@@ -1,0 +1,115 @@
+# 依赖文件
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 日志文件
+logs/
+*.log
+backend/logs/*.log
+
+# 上传文件
+uploads/
+backend/uploads/*
+
+# 运行时数据
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# 覆盖率目录
+coverage/
+.nyc_output/
+
+# 编译后的文件
+dist/
+build/
+
+# IDE和编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Docker相关
+.dockerignore
+
+# 数据库文件
+*.sqlite
+*.sqlite3
+*.db
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 证书文件（SSL）
+*.pem
+*.key
+*.crt
+nginx/ssl/*
+!nginx/ssl/.gitkeep
+
+# Redis数据
+redis/dump.rdb
+
+# MySQL数据
+mysql/data/
+
+# 备份文件
+*.backup
+*.bak
+backup_*
+
+# 测试文件
+test-results/
+coverage/
+
+# 微信小程序相关
+project.private.config.json
+
+# Python相关（如果使用）
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.env
+.env.*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Qdrant数据
+qdrant_storage/
+
+# 密钥和配置文件
+config/local.json
+keys/
+secrets/
+
+# 本地配置文件
+docker-compose.override.yml

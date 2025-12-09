@@ -1,0 +1,545 @@
+/* components/image-uploader/index.wxss */
+.image-uploader {
+  width: 100%;
+  min-height: 400rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  border: 4rpx dashed #D9D9D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.image-uploader:active {
+  transform: scale(0.98);
+  border-color: #1677FF;
+  background-color: #F0F5FF;
+}
+
+.image-uploader.disabled {
+  background-color: #F5F7FA;
+  border-color: #E6E6E6;
+  cursor: not-allowed;
+}
+
+/* 拖拽状态 */
+.dragging {
+  border-color: #1677FF !important;
+  background-color: #F0F5FF !important;
+}
+
+/* 空白状态 */
+.upload-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  flex: 1;
+}
+
+.upload-icon {
+  margin-bottom: 40rpx;
+}
+
+.icon-img {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.upload-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.upload-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #1F2329;
+  margin-bottom: 8rpx;
+}
+
+.upload-subtitle {
+  font-size: 26rpx;
+  color: #86909C;
+}
+
+.upload-tips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #86909C;
+}
+
+/* 选中状态 */
+.upload-selected {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  padding: 40rpx 20rpx 20rpx;
+  color: white;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.file-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+.file-type {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+.preview-actions {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  gap: 12rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 8rpx;
+  border-radius: 12rpx;
+}
+
+.action-btn {
+  background-color: white;
+  border: 1rpx solid #E6E6E6;
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  margin: 0;
+  min-height: auto;
+  line-height: 1.2;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.reselect-btn {
+  color: #1677FF;
+}
+
+.remove-btn {
+  color: #FF4D4F;
+}
+
+.btn-icon {
+  font-size: 24rpx;
+}
+
+/* 上传中状态 */
+.upload-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  flex: 1;
+}
+
+.progress-circle {
+  width: 160rpx;
+  height: 160rpx;
+  position: relative;
+  margin-bottom: 40rpx;
+}
+
+.progress-circle-bg {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: #F0F0F0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.progress-circle-progress {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 12rpx solid #1677FF;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.progress-center {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1677FF;
+}
+
+.progress-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #1F2329;
+}
+
+.progress-subtitle {
+  font-size: 26rpx;
+  color: #86909C;
+}
+
+/* 成功状态 */
+.upload-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  flex: 1;
+  width: 100%;
+}
+
+.success-icon {
+  margin-bottom: 32rpx;
+}
+
+.success-emoji {
+  font-size: 80rpx;
+}
+
+.success-preview {
+  width: 240rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.success-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.success-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.success-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #52C41A;
+  margin-bottom: 12rpx;
+}
+
+.success-subtitle {
+  font-size: 24rpx;
+  color: #86909C;
+  text-align: center;
+  max-width: 400rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.success-actions {
+  display: flex;
+  gap: 16rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  flex: 1;
+}
+
+.secondary-btn {
+  background-color: white;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+  flex: 1;
+}
+
+/* 错误状态 */
+.upload-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  flex: 1;
+}
+
+.error-icon {
+  margin-bottom: 32rpx;
+}
+
+.error-emoji {
+  font-size: 80rpx;
+}
+
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.error-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF4D4F;
+  margin-bottom: 12rpx;
+}
+
+.error-text {
+  font-size: 26rpx;
+  color: #86909C;
+  max-width: 400rpx;
+  line-height: 1.4;
+}
+
+.error-actions {
+  display: flex;
+  gap: 16rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.retry-btn {
+  background-color: #1677FF;
+  color: white;
+  border: none;
+  flex: 1;
+}
+
+.clear-btn {
+  background-color: #F0F0F0;
+  color: #86909C;
+  border: none;
+  flex: 1;
+}
+
+/* 禁用状态 */
+.upload-disabled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  flex: 1;
+}
+
+.disabled-icon {
+  margin-bottom: 32rpx;
+}
+
+.disabled-emoji {
+  font-size: 80rpx;
+}
+
+.disabled-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.disabled-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #86909C;
+}
+
+.disabled-subtitle {
+  font-size: 26rpx;
+  color: #C9CDD4;
+}
+
+/* 状态说明 */
+.uploader-tips {
+  padding: 20rpx;
+  background-color: #F7F8FA;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+  text-align: center;
+}
+
+.tip-item {
+  font-size: 24rpx;
+  color: #86909C;
+  line-height: 1.4;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .success-actions,
+  .error-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+    margin-bottom: 12rpx;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .image-uploader {
+    background-color: #2C3E50;
+    border-color: #4A5568;
+  }
+
+  .upload-title,
+  .progress-title,
+  .success-title,
+  .error-title {
+    color: white;
+  }
+
+  .upload-subtitle,
+  .progress-subtitle,
+  .success-subtitle,
+  .error-text,
+  .tip-item {
+    color: #B0B8C0;
+  }
+
+  .action-btn,
+  .retry-btn {
+    background-color: #2C3E50;
+    border-color: #4A5568;
+    color: white;
+  }
+
+  .progress-circle-bg {
+    background-color: #4A5568;
+  }
+
+  .progress-center {
+    background-color: #2C3E50;
+  }
+
+  .uploader-tips {
+    background-color: #4A5568;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-success,
+.upload-error,
+.upload-progress {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.upload-icon:hover,
+.success-preview:hover {
+  animation: pulse 1s ease infinite;
+}

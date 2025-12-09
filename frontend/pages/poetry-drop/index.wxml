@@ -1,0 +1,186 @@
+<view class="container">
+  <!-- 游戏状态界面 -->
+  <view class="game-header">
+    <view class="title">
+      <text class="title-text">诗韵坠</text>
+      <view class="level-badge">第{{level}}级</view>
+    </view>
+
+    <!-- 游戏统计 -->
+    <view class="stats-container">
+      <view class="stat-item">
+        <view class="stat-label">得分</view>
+        <view class="stat-value">{{score}}</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-label">生命</view>
+        <view class="stat-value">{{lives}}</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-label">连击</view>
+        <view class="stat-value">{{currentCombo}}</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-label">最高分</view>
+        <view class="stat-value">{{highScore}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏主区域 -->
+  <view class="game-area">
+    <!-- 开始界面 -->
+    <scroll-view class="start-screen" scroll-y="true" wx:if="{{gameState === 'waiting'}}">
+      <view class="start-content">
+        <view class="start-title">诗韵坠</view>
+        <view class="start-desc">接住从天而降的诗韵字符，挑战反应速度！</view>
+
+        <!-- 游戏说明 -->
+        <view class="game-instructions">
+          <view class="instruction-title">游戏玩法</view>
+          <view class="instruction-item">📱 左右滑动移动篮子</view>
+          <view class="instruction-item">🎯 接住目标诗词字符</view>
+          <view class="instruction-item">❌ 避免错过字符</view>
+          <view class="instruction-item">⭐ 提升连击获得高分</view>
+        </view>
+
+        <!-- 历史统计 -->
+        <view class="history-stats">
+          <view class="history-title">历史记录</view>
+          <view class="history-grid">
+            <view class="history-item">
+              <view class="history-value">{{highScore}}</view>
+              <view class="history-label">最高分</view>
+            </view>
+            <view class="history-item">
+              <view class="history-value">{{playCount}}</view>
+              <view class="history-label">游戏次数</view>
+            </view>
+            <view class="history-item">
+              <view class="history-value">{{maxCombo}}</view>
+              <view class="history-label">最大连击</view>
+            </view>
+          </view>
+        </view>
+
+        <button class="start-btn" bindtap="startGame">开始游戏</button>
+      </view>
+    </scroll-view>
+
+    <!-- 游戏界面 -->
+    <view class="play-screen" wx:elif="{{gameState === 'playing'}}">
+      <!-- 目标诗词信息 -->
+      <view class="target-info">
+        <view class="poem-title">{{currentPoem.title}}</view>
+        <view class="poem-author">{{currentPoem.dynasty}} · {{currentPoem.author}}</view>
+        <view class="target-char">目标字: <text class="target-text">{{currentPoem.targetPart}}</text></view>
+      </view>
+
+      <!-- 游戏画布 -->
+      <canvas
+        class="game-canvas"
+        canvas-id="gameCanvas"
+        bindtouchstart="handleTouchStart"
+        bindtouchmove="handleTouchMove"
+        bindtouchend="handleTouchEnd"
+        style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+      ></canvas>
+
+      <!-- 控制按钮 -->
+      <view class="control-buttons">
+        <button class="control-btn pause-btn" bindtap="pauseGame">
+          <text class="btn-icon">⏸️</text>
+          <text class="btn-text">暂停</text>
+        </button>
+
+        <button class="control-btn sound-btn" bindtap="toggleSound">
+          <text class="btn-icon">{{soundEnabled ? '🔊' : '🔇'}}</text>
+          <text class="btn-text">音效</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 暂停界面 -->
+    <view class="pause-screen" wx:elif="{{gameState === 'paused'}}">
+      <view class="pause-content">
+        <view class="pause-title">游戏暂停</view>
+        <view class="pause-desc">休息一下，调整好状态再继续吧！</view>
+
+        <view class="pause-stats">
+          <view class="pause-stat">
+            <view class="pause-label">当前得分</view>
+            <view class="pause-value">{{score}}</view>
+          </view>
+          <view class="pause-stat">
+            <view class="pause-label">当前等级</view>
+            <view class="pause-value">第{{level}}级</view>
+          </view>
+          <view class="pause-stat">
+            <view class="pause-label">当前连击</view>
+            <view class="pause-value">{{currentCombo}}</view>
+          </view>
+        </view>
+
+        <view class="pause-buttons">
+          <button class="resume-btn" bindtap="resumeGame">继续游戏</button>
+          <button class="restart-btn" bindtap="restartGame">重新开始</button>
+          <button class="quit-btn" bindtap="quitGame">退出游戏</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 游戏结束界面 -->
+    <view class="gameover-screen" wx:elif="{{gameState === 'gameover'}}">
+      <view class="gameover-content">
+        <view class="gameover-title">游戏结束</view>
+
+        <view class="final-stats">
+          <view class="final-score">
+            <view class="score-label">最终得分</view>
+            <view class="score-value">{{score}}</view>
+          </view>
+
+          <view class="star-rating">
+            <view
+              class="star {{index < starCount ? 'active' : ''}}"
+              wx:for="{{[1, 2, 3]}}"
+              wx:key="*this"
+            >★</view>
+          </view>
+
+          <view class="stats-grid">
+            <view class="stat-cell">
+              <view class="stat-number">{{score}}</view>
+              <view class="stat-text">得分</view>
+            </view>
+            <view class="stat-cell">
+              <view class="stat-number">{{level}}</view>
+              <view class="stat-text">等级</view>
+            </view>
+            <view class="stat-cell">
+              <view class="stat-number">{{currentCombo}}</view>
+              <view class="stat-text">连击</view>
+            </view>
+          </view>
+
+          <!-- 新纪录提示 -->
+          <view class="new-record" wx:if="{{isNewRecord}}">
+            <text class="record-icon">🎉</text>
+            <text class="record-text">新纪录！</text>
+          </view>
+
+          <view class="gameover-buttons">
+            <button class="playagain-btn" bindtap="restartGame">再玩一次</button>
+            <button class="share-btn" open-type="share" wx:if="{{score > 0}}">分享战绩</button>
+            <button class="back-btn" bindtap="backToHome">返回首页</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="toast" wx:if="{{showToast}}">
+    <text class="toast-text">{{toastMessage}}</text>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <circle cx="70" cy="70" r="70" fill="#f0f0f0"/>
+
+  <!-- 人物轮廓 -->
+  <circle cx="70" cy="50" r="18" fill="#d0d0d0"/>
+  <path d="M70 68C88 68 102 82 102 98H38C38 82 52 68 70 68Z" fill="#d0d0d0"/>
+
+  <!-- 问号表示未知作者 -->
+  <text x="70" y="120" font-family="sans-serif" font-size="24" text-anchor="middle" fill="#999">?</text>
+</svg>

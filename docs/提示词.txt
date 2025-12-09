@@ -1,0 +1,18 @@
+我要做一个诗词的微信小程序，需求参考 D:\demos\shici\shici1\xuqiu_v1.md ，数据库结构为                                 
+  D:\demos\shici\chinese-poetry-data\poetry_db.md，使用微信小程序开发的主流技术。帮我写出微信小程序的的需求和技术文档，保存到 D:\demos\shici\shici_miniapp\docs\整体功能需求.md  
+  
+我要做一个诗词的微信小程序，需求文档为 D:\demos\shici\shici_miniapp\xuqiu.md，数据库结构为 D:\demos\shici\chinese-poetry-data\poetry_db.md，请编写前后端程序代码，并编写部署和运行文档。
+
+请根据微信小程序开发的最佳实践编写《微信小程序开发规范》，前端使用微信小程序原生框架，后端使用Node.js + Express/Mysql/Redis/JWT身份认证，API使用RESTful API风格。
+
+请按照《微信小程序开发规范》，检查代码并修正。
+
+当前目录下包含诗词微信小程序的前端和后端代码，现在需要分别在开发环境（本地windows电脑）和生产环境（云主机ubuntu系统）进行程序调试，请编写一个调试的详细流程文档。
+
+在开发环境（本地windows电脑，已安装微信开发者工具）下，请参考"docs\整体功能需求.md"和"docs\调试指南.md"，设计前端和后端的自动测试脚本。
+
+在开发环境（本地windows电脑，已安装微信开发者工具）下，按照调试文档 "docs\调试指南.md" 进行前后端联合调试。
+
+整理需要优化的静态素材，如：图片、按钮、图标等，设计出来并放置于代码规范规定的位置，并修改程序中相应的引用。
+
+在诗词微信小程序的游戏模块，增加4个小游戏，需求参考 D:\demos\shici\shici_miniapp\docs\游戏需求.md, 数据库结构为 D:\demos\shici\chinese-poetry-data\poetry_db.md，每一个小游戏的代码和资源文件进行隔离，以方便调试。

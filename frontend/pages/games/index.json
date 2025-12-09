@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "诗词游戏",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f8f9fa",
+  "enablePullDownRefresh": false,
+  "disableScroll": false,
+  "navigationStyle": "custom"
+}

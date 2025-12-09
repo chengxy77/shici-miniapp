@@ -1,0 +1,240 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="author-detail">
+    <!-- 作者头部信息 -->
+    <view class="author-header">
+      <view class="author-cover">
+        <view class="author-avatar">
+          <image src="{{author.avatar_url || '/assets/images/authors/default-avatar.png'}}"
+                 class="avatar-image"
+                 mode="aspectFill"
+                 binderror="onAvatarError"></image>
+          <view class="avatar-frame"></view>
+        </view>
+        <view class="author-basic">
+          <view class="author-name">{{author.name}}</view>
+          <view class="author-dynasty">{{author.dynasty}}代诗人</view>
+          <view class="author-years" wx:if="{{author.birth_year || author.death_year}}">
+            <text class="life-span">{{author.birth_year || '?'}} - {{author.death_year || '?'}}</text>
+            <text class="life-age" wx:if="{{getLifeAge(author.birth_year, author.death_year)}}">
+              （享年{{getLifeAge(author.birth_year, author.death_year)}}岁）
+            </text>
+          </view>
+          <view class="author-titles" wx:if="{{author.titles && author.titles.length > 0}}">
+            <text class="title-badge" wx:for="{{author.titles}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 统计信息 -->
+      <view class="author-stats">
+        <view class="stat-item">
+          <text class="stat-icon">📚</text>
+          <text class="stat-number">{{author.works_count || 0}}</text>
+          <text class="stat-label">作品总数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">⭐</text>
+          <text class="stat-number">{{author.famous_count || 0}}</text>
+          <text class="stat-label">传世名篇</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">👁</text>
+          <text class="stat-number">{{author.views_count || 0}}</text>
+          <text class="stat-label">浏览量</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">❤️</text>
+          <text class="stat-number">{{author.likes_count || 0}}</text>
+          <text class="stat-label">喜欢数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作者生平 -->
+    <view class="author-biography">
+      <view class="section-header">
+        <text class="section-icon">📖</text>
+        <text class="section-title">生平简介</text>
+      </view>
+      <view class="biography-content">
+        <text class="biography-text">{{author.bio}}</text>
+
+        <!-- 生平时间线 -->
+        <view class="life-timeline" wx:if="{{author.life_events && author.life_events.length > 0}}">
+          <text class="timeline-title">生平大事</text>
+          <view class="timeline-list">
+            <view class="timeline-item" wx:for="{{author.life_events}}" wx:key="year">
+              <view class="timeline-year">{{item.year}}</view>
+              <view class="timeline-event">{{item.event}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 创作风格 -->
+    <view class="author-style" wx:if="{{author.style || author.characteristics}}">
+      <view class="section-header">
+        <text class="section-icon">🎨</text>
+        <text class="section-title">创作风格</text>
+      </view>
+      <view class="style-content">
+        <text class="style-text">{{author.style || author.characteristics}}</text>
+
+        <!-- 风格标签 -->
+        <view class="style-tags" wx:if="{{author.style_tags && author.style_tags.length > 0}}">
+          <text class="style-tag" wx:for="{{author.style_tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 代表作品 -->
+    <view class="representative-works">
+      <view class="section-header">
+        <text class="section-icon">🏆</text>
+        <text class="section-title">代表作品</text>
+        <text class="works-count">（{{representativeWorks.length}}首）</text>
+      </view>
+
+      <view class="works-tabs">
+        <button class="works-tab {{currentWorksTab === 'all' ? 'active' : ''}}"
+                bindtap="switchWorksTab"
+                data-tab="all">
+          全部作品
+        </button>
+        <button class="works-tab {{currentWorksTab === 'famous' ? 'active' : ''}}"
+                bindtap="switchWorksTab"
+                data-tab="famous">
+          传世名篇
+        </button>
+        <button class="works-tab {{currentWorksTab === 'themes' ? 'active' : ''}}"
+                bindtap="switchWorksTab"
+                data-tab="themes">
+          主题分类
+        </button>
+      </view>
+
+      <view class="works-content">
+        <!-- 作品列表 -->
+        <view class="works-list" wx:if="{{currentWorksTab === 'all' || currentWorksTab === 'famous'}}">
+          <view class="poem-item"
+                wx:for="{{currentWorks}}"
+                wx:key="id"
+                bindtap="onPoemTap"
+                data-id="{{item.id}}">
+            <view class="poem-info">
+              <view class="poem-title">{{item.title}}</view>
+              <view class="poem-preview">{{item.content_preview}}</view>
+              <view class="poem-meta">
+                <text class="poem-theme">{{item.theme}}</text>
+                <text class="poem-popularity">🔥 {{item.popularity}}</text>
+              </view>
+            </view>
+            <view class="poem-actions">
+              <button class="action-btn small" bindtap="onPreviewPoem" data-id="{{item.id}}">
+                <text class="btn-icon">👁</text>
+                <text class="btn-text">预览</text>
+              </button>
+            </view>
+          </view>
+        </view>
+
+        <!-- 主题分类 -->
+        <view class="theme-categories" wx:if="{{currentWorksTab === 'themes' && themeWorks.length > 0}}">
+          <view class="theme-category"
+                wx:for="{{themeWorks}}"
+                wx:key="theme"
+                bindtap="onThemeTap"
+                data-theme="{{item.theme}}">
+            <view class="theme-header">
+              <text class="theme-icon">{{item.icon}}</text>
+              <text class="theme-name">{{item.theme}}</text>
+              <text class="theme-count">（{{item.count}}首）</text>
+            </view>
+            <view class="theme-preview">
+              <text class="preview-poem" wx:for="{{item.sample_poems}}" wx:key="title" wx:for-item="poem">
+                《{{poem.title}}》
+              </text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 文学影响 -->
+    <view class="literary-influence" wx:if="{{author.influence || author.legacy}}">
+      <view class="section-header">
+        <text class="section-icon">✨</text>
+        <text class="section-title">文学影响</text>
+      </view>
+      <view class="influence-content">
+        <text class="influence-text">{{author.influence || author.legacy}}</text>
+
+        <!-- 相关诗人 -->
+        <view class="related-poets" wx:if="{{author.related_poets && author.related_poets.length > 0}}">
+          <text class="related-title">相关诗人</text>
+          <view class="related-list">
+            <text class="related-poet"
+                  wx:for="{{author.related_poets}}"
+                  wx:key="name"
+                  bindtap="onRelatedPoetTap"
+                  data-name="{{item.name}}">
+              {{item.name}} {{item.relation}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史背景 -->
+    <view class="historical-context" wx:if="{{author.historical_context}}">
+      <view class="section-header">
+        <text class="section-icon">🏛️</text>
+        <text class="section-title">历史背景</text>
+      </view>
+      <view class="context-content">
+        <text class="context-text">{{author.historical_context}}</text>
+      </view>
+    </view>
+
+    <!-- 学习资源 -->
+    <view class="learning-resources">
+      <view class="section-header">
+        <text class="section-icon">📚</text>
+        <text class="section-title">学习资源</text>
+      </view>
+      <view class="resources-content">
+        <view class="resource-item" wx:if="{{author.recommended_books}}">
+          <text class="resource-title">推荐阅读</text>
+          <text class="resource-content">{{author.recommended_books}}</text>
+        </view>
+        <view class="resource-item" wx:if="{{author.study_tips}}">
+          <text class="resource-title">学习建议</text>
+          <text class="resource-content">{{author.study_tips}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-actions">
+      <button class="bottom-btn follow-btn" bindtap="toggleFollow">
+        <text class="btn-icon">{{isFollowing ? '❤️' : '🤍'}}</text>
+        <text class="btn-text">{{isFollowing ? '已关注' : '关注作者'}}</text>
+      </button>
+      <button class="bottom-btn share-btn" bindtap="onShare">
+        <text class="btn-icon">📤</text>
+        <text class="btn-text">分享</text>
+      </button>
+      <button class="bottom-btn collection-btn" bindtap="onViewCollection">
+        <text class="btn-icon">📋</text>
+        <text class="btn-text">作品集</text>
+      </button>
+    </view>
+  </view>
+</view>

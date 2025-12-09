@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "诗词列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "pagination": "/components/pagination/index"
+  }
+}

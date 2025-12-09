@@ -1,0 +1,29 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 渐变背景 -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGradient)"/>
+
+  <!-- 装饰性山水 -->
+  <path d="M0 200L100 150L200 180L300 120L400 160L400 300L0 300Z" fill="rgba(255,255,255,0.1)"/>
+  <path d="M0 220L150 170L300 200L400 180L400 300L0 300Z" fill="rgba(255,255,255,0.05)"/>
+
+  <!-- 月亮 -->
+  <circle cx="320" cy="80" r="30" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="325" cy="75" r="25" fill="url(#bgGradient)"/>
+
+  <!-- 标题 -->
+  <text x="200" y="80" font-family="serif" font-size="32" font-weight="bold" text-anchor="middle" fill="white">诗词学堂</text>
+  <text x="200" y="110" font-family="serif" font-size="18" text-anchor="middle" fill="rgba(255,255,255,0.9)">让孩子爱上古诗词</text>
+
+  <!-- 装饰性诗词元素 -->
+  <text x="50" y="200" font-family="serif" font-size="14" fill="rgba(255,255,255,0.7)">床前明月光</text>
+  <text x="350" y="220" font-family="serif" font-size="14" text-anchor="end" fill="rgba(255,255,255,0.7)">疑是地上霜</text>
+
+  <!-- 品牌标识 -->
+  <text x="200" y="280" font-family="sans-serif" font-size="12" text-anchor="middle" fill="rgba(255,255,255,0.6)">诗词学堂小程序</text>
+</svg>

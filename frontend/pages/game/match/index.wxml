@@ -1,0 +1,177 @@
+<view class="container">
+  <view class="game-header">
+    <text class="game-title">诗词对战</text>
+    <text class="game-subtitle">两人轮流接龙，在限定时间内完成诗句接龙</text>
+  </view>
+
+  <!-- 游戏统计 -->
+  <view class="game-stats">
+    <view class="stat-item">
+      <text class="stat-number">{{round}}</text>
+      <text class="stat-label">回合数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{timeLeft}}</text>
+      <text class="stat-label">剩余时间</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{currentScore}}</text>
+      <text class="stat-label">本局得分</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载诗词数据...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{loadError}}" class="error-container">
+    <text class="error-text">{{loadError}}</text>
+  </view>
+
+  <!-- 游戏区域 -->
+  <view wx:else class="game-area">
+    <view wx:if="{{!gameStarted}}" class="start-section">
+      <text class="welcome-text">欢迎来到诗词对战！</text>
+      <text class="game-desc">选择对战模式，与对手进行诗词接龙PK</text>
+
+      <view class="mode-selection">
+        <view class="mode-item {{selectedMode === 'ai' ? 'selected' : ''}}" bindtap="selectMode" data-mode="ai">
+          <view class="mode-icon">🤖</view>
+          <text class="mode-title">人机对战</text>
+          <text class="mode-desc">与AI进行诗词对战</text>
+        </view>
+        <view class="mode-item {{selectedMode === 'pvp' ? 'selected' : ''}}" bindtap="selectMode" data-mode="pvp">
+          <view class="mode-icon">👥</view>
+          <text class="mode-title">双人对战</text>
+          <text class="mode-desc">与朋友进行PK对战</text>
+        </view>
+      </view>
+
+      <button class="start-btn" bindtap="startGame" disabled="{{!selectedMode}}">
+        开始对战
+      </button>
+    </view>
+
+    <view wx:else class="battle-arena">
+      <!-- 对战区域 -->
+      <view class="player-zones">
+        <!-- 玩家区域 -->
+        <view class="player-zone {{currentTurn === 'player' ? 'active' : ''}}">
+          <view class="player-header">
+            <view class="player-avatar">👤</view>
+            <view class="player-info">
+              <text class="player-name">玩家</text>
+              <text class="player-score">得分: {{playerScore}}</text>
+            </view>
+            <view wx:if="{{currentTurn === 'player'}}" class="turn-indicator">你的回合</view>
+          </view>
+
+          <view class="poem-display">
+            <text class="poem-text">{{playerPoem || '等待输入...'}}</text>
+          </view>
+        </view>
+
+        <!-- VS标志 -->
+        <view class="vs-divider">
+          <text class="vs-text">VS</text>
+          <text class="vs-round">第{{round}}回合</text>
+        </view>
+
+        <!-- 对手区域 -->
+        <view class="opponent-zone {{currentTurn === 'opponent' ? 'active' : ''}}">
+          <view class="player-header">
+            <view class="player-avatar">{{gameMode === 'ai' ? '🤖' : '👥'}}</view>
+            <view class="player-info">
+              <text class="player-name">{{gameMode === 'ai' ? 'AI对手' : '对手'}}</text>
+              <text class="player-score">得分: {{opponentScore}}</text>
+            </view>
+            <view wx:if="{{currentTurn === 'opponent'}}" class="turn-indicator">对手回合</view>
+          </view>
+
+          <view class="poem-display">
+            <text class="poem-text">{{opponentPoem || '思考中...'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 输入区域 -->
+      <view wx:if="{{currentTurn === 'player'}}" class="input-area">
+        <view class="input-container">
+          <input
+            class="poem-input"
+            placeholder="请输入诗句（要求与上一句首尾相连）..."
+            value="{{inputText}}"
+            bindinput="onInputChange"
+            bindconfirm="submitPoem"
+          />
+          <button class="submit-btn" bindtap="submitPoem" disabled="{{!canSubmit}}">
+            发送
+          </button>
+          <button class="hint-btn" bindtap="useHint" disabled="{{hints <= 0}}">
+            💡提示({{hints}})
+          </button>
+        </view>
+
+        <view class="input-hint">
+          <text class="hint-text">提示：{{lastWord ? '请接"' + lastWord + '"字开头的诗句' : '请输入任意诗句'}}</text>
+        </view>
+      </view>
+
+      <!-- AI思考动画 -->
+      <view wx:if="{{currentTurn === 'opponent' && gameMode === 'ai'}}" class="thinking-animation">
+        <text class="thinking-text">AI正在思考中</text>
+        <view class="thinking-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+
+      <!-- 诗句历史 -->
+      <view class="poem-history">
+        <text class="history-title">对战记录</text>
+        <scroll-view class="history-scroll" scroll-y="true" scroll-top="{{historyScrollTop}}">
+          <view class="history-list">
+            <view
+              wx:for="{{poemHistory}}"
+              wx:key="index"
+              class="history-item {{item.player}}"
+            >
+              <text class="history-player">{{item.player === 'player' ? '玩家' : '对手'}}:</text>
+              <text class="history-poem">{{item.poem}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 游戏结果弹窗 -->
+    <view wx:if="{{showResult}}" class="result-modal">
+      <view class="modal-content">
+        <view class="result-icon {{winner === 'player' ? 'win' : 'lose'}}">
+          {{winner === 'player' ? '🏆' : '😔'}}
+        </view>
+        <text class="result-title">{{winner === 'player' ? '恭喜获胜！' : '很遗憾，再接再厉！'}}</text>
+
+        <view class="result-stats">
+          <view class="final-score">
+            <text class="score-label">最终比分</text>
+            <text class="score-value">{{playerScore}} : {{opponentScore}}</text>
+          </view>
+          <view class="battle-stats">
+            <text class="stat-item">总回合数: {{round}}</text>
+            <text class="stat-item">总得分: {{currentScore}}</text>
+          </view>
+        </view>
+
+        <view class="result-actions">
+          <button class="btn-retry" bindtap="restartGame">再来一局</button>
+          <button class="btn-back" bindtap="backToMenu">返回菜单</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

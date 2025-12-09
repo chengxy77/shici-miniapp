@@ -1,0 +1,849 @@
+/* components/ai-result/index.wxss */
+.ai-result-container {
+  width: 100%;
+  padding: 0;
+  background-color: #F5F7FA;
+}
+
+/* 处理进度 */
+.processing-progress {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  margin: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.progress-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1677FF;
+  background-color: #E8F4FD;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 20rpx;
+}
+
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 60rpx;
+  left: 60rpx;
+  right: 60rpx;
+  height: 4rpx;
+  background-color: #F0F0F0;
+  z-index: 1;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.step-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: #F0F0F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #86909C;
+  transition: all 0.3s ease;
+}
+
+.progress-item.completed .step-circle {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: white;
+}
+
+.progress-item.active .step-circle {
+  background: linear-gradient(135deg, #1677FF 0%, #40A9FF 100%);
+  color: white;
+  box-shadow: 0 8rpx 20rpx rgba(22, 119, 255, 0.3);
+}
+
+.step-name {
+  font-size: 24rpx;
+  color: #86909C;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.progress-item.completed .step-name,
+.progress-item.active .step-name {
+  color: #1F2329;
+  font-weight: 500;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  margin: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.loading-animation {
+  margin-bottom: 40rpx;
+}
+
+.loading-spinner {
+  width: 100rpx;
+  height: 100rpx;
+  border: 8rpx solid #F0F0F0;
+  border-top: 8rpx solid #1677FF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  text-align: center;
+}
+
+.loading-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #1F2329;
+  margin-bottom: 16rpx;
+}
+
+.loading-subtitle {
+  font-size: 26rpx;
+  color: #86909C;
+}
+
+/* 错误状态 */
+.error-container {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 80rpx 40rpx;
+  margin: 32rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.error-icon {
+  margin-bottom: 32rpx;
+}
+
+.error-emoji {
+  font-size: 120rpx;
+}
+
+.error-content {
+  margin-bottom: 48rpx;
+}
+
+.error-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FF4D4F;
+  margin-bottom: 16rpx;
+}
+
+.error-message {
+  font-size: 28rpx;
+  color: #86909C;
+  line-height: 1.5;
+}
+
+.error-actions {
+  display: flex;
+  gap: 24rpx;
+  justify-content: center;
+}
+
+.retry-btn,
+.reset-btn {
+  padding: 20rpx 40rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.retry-btn {
+  background-color: #1677FF;
+  color: white;
+  border: none;
+}
+
+.reset-btn {
+  background-color: #F0F0F0;
+  color: #86909C;
+  border: none;
+}
+
+/* 通用节样式 */
+.ai-description-section,
+.matched-poems-section,
+.generated-copy-section {
+  background-color: white;
+  border-radius: 24rpx;
+  margin: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* 节头部 */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 24rpx;
+  background-color: #FAFBFC;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.title-indicator {
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+}
+
+.title-indicator.ai {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+}
+
+.title-indicator.poems {
+  background: linear-gradient(135deg, #1677FF 0%, #40A9FF 100%);
+}
+
+.title-indicator.copy {
+  background: linear-gradient(135deg, #722ED1 0%, #9254DE 100%);
+}
+
+.header-title text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+
+.poem-count {
+  font-size: 26rpx;
+  color: #86909C;
+  margin-left: 8rpx;
+}
+
+.header-badge {
+  background: linear-gradient(135deg, #F0F5FF 0%, #E6F7FF 100%);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #1677FF;
+  font-weight: 500;
+}
+
+/* AI识别内容 */
+.ai-description-content {
+  padding: 32rpx;
+}
+
+.description-main {
+  margin-bottom: 32rpx;
+}
+
+.description-text {
+  font-size: 30rpx;
+  color: #1F2329;
+  line-height: 1.6;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.tag-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120rpx;
+}
+
+.tag-label {
+  font-size: 24rpx;
+  color: #86909C;
+  margin-bottom: 8rpx;
+}
+
+.tag-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  background-color: #F7F8FA;
+  text-align: center;
+}
+
+.tag-value.mood {
+  background-color: #F6FFED;
+  color: #52C41A;
+}
+
+.tag-value.lighting {
+  background-color: #FFF7E6;
+  color: #FA8C16;
+}
+
+/* 元素列表 */
+.elements-list {
+  margin-top: 32rpx;
+}
+
+.elements-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1F2329;
+  margin-bottom: 20rpx;
+}
+
+.elements-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.element-item {
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  background-color: #F7F8FA;
+  color: #4E5969;
+}
+
+/* 匹配诗词列表 */
+.poems-list {
+  padding: 0 32rpx 32rpx;
+}
+
+.poem-item {
+  border: 2rpx solid #F0F0F0;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.poem-item.selected {
+  border-color: #1677FF;
+  background-color: #F0F5FF;
+}
+
+.poem-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 诗词头部 */
+.poem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.poem-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.poem-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+  margin-bottom: 8rpx;
+}
+
+.poem-meta {
+  font-size: 26rpx;
+  color: #86909C;
+}
+
+.poem-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.similarity-score {
+  text-align: center;
+}
+
+.score-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #52C41A;
+  display: block;
+}
+
+.score-label {
+  font-size: 22rpx;
+  color: #86909C;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.poem-favorite-btn {
+  background: none;
+  border: none;
+  padding: 8rpx;
+  font-size: 28rpx;
+  margin: 0;
+  min-height: auto;
+  line-height: 1;
+}
+
+.poem-favorite-btn::after {
+  border: none;
+}
+
+/* 诗词内容 */
+.poem-content {
+  margin-bottom: 24rpx;
+}
+
+.content-text {
+  font-size: 28rpx;
+  color: #4E5969;
+  line-height: 1.6;
+}
+
+.content-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #1677FF;
+  font-weight: 500;
+}
+
+/* 诗词标签 */
+.poem-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.poem-tag {
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  background-color: #F7F8FA;
+  color: #4E5969;
+}
+
+/* 诗词按钮 */
+.poem-buttons {
+  display: flex;
+  gap: 16rpx;
+  justify-content: flex-start;
+}
+
+.poem-btn {
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin: 0;
+  min-height: auto;
+  line-height: 1.2;
+}
+
+.poem-btn::after {
+  border: none;
+}
+
+.detail-btn {
+  background-color: #1677FF;
+  color: white;
+  border: none;
+}
+
+.copy-btn {
+  background-color: #F7F8FA;
+  color: #4E5969;
+  border: 1rpx solid #E6E6E6;
+}
+
+/* 选中标记 */
+.selected-mark {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: white;
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+/* 生成的文案 */
+.generated-copy-content {
+  padding: 32rpx;
+  position: relative;
+}
+
+.copy-main {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40rpx;
+  border-radius: 20rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.copy-main::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) translateY(-100%); }
+  100% { transform: translateX(100%) translateY(100%); }
+}
+
+.copy-text {
+  font-size: 30rpx;
+  line-height: 1.6;
+  letter-spacing: 1rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* 操作按钮 */
+.copy-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.copy-action-btn {
+  height: 88rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  gap: 12rpx;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.copy-action-btn::after {
+  border: none;
+}
+
+.copy-action-btn.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  grid-column: 1 / -1; /* 占满整行 */
+}
+
+.copy-action-btn.primary.success {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+}
+
+.copy-action-btn.secondary {
+  background-color: white;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+}
+
+.floating-icon,
+.btn-icon {
+  font-size: 28rpx;
+}
+
+/* 互动按钮 */
+.interaction-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40rpx;
+  padding-top: 32rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.interaction-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  background: none;
+  border: none;
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #86909C;
+  transition: all 0.3s ease;
+}
+
+.interaction-btn::after {
+  border: none;
+}
+
+.interaction-btn.active {
+  background-color: #FFF7E6;
+  color: #FA8C16;
+}
+
+.interaction-icon {
+  font-size: 32rpx;
+}
+
+.interaction-text {
+  font-size: 22rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  margin: 32rpx;
+}
+
+.empty-icon {
+  margin-bottom: 32rpx;
+}
+
+.empty-emoji {
+  font-size: 120rpx;
+}
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+
+.empty-subtitle {
+  font-size: 26rpx;
+  color: #86909C;
+}
+
+/* 浮动按钮 */
+.floating-actions {
+  position: fixed;
+  bottom: 100rpx;
+  right: 32rpx;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.floating-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+  border: none;
+  padding: 16rpx;
+  margin: 0;
+  min-height: auto;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+.floating-btn::after {
+  border: none;
+}
+
+.floating-btn.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.floating-btn.secondary {
+  background-color: white;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+}
+
+.floating-icon {
+  font-size: 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.floating-label {
+  font-size: 22rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .progress-steps {
+    padding: 0 10rpx;
+  }
+
+  .step-circle {
+    width: 80rpx;
+    height: 80rpx;
+    font-size: 24rpx;
+  }
+
+  .step-name {
+    font-size: 20rpx;
+  }
+
+  .copy-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .copy-action-btn.primary {
+    grid-column: 1;
+  }
+
+  .error-actions {
+    flex-direction: column;
+  }
+
+  .floating-actions {
+    bottom: 80rpx;
+    right: 20rpx;
+  }
+
+  .floating-btn {
+    width: 100rpx;
+    height: 100rpx;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .ai-result-container {
+    background-color: #1F2329;
+  }
+
+  .processing-progress,
+  .loading-container,
+  .error-container,
+  .ai-description-section,
+  .matched-poems-section,
+  .generated-copy-section,
+  .empty-state {
+    background-color: #2C3E50;
+  }
+
+  .title-text,
+  .description-text,
+  .poem-title,
+  .empty-title {
+    color: white;
+  }
+
+  .subtitle-text,
+  .progress-subtitle,
+  .loading-subtitle,
+  .poem-meta,
+  .error-message,
+  .empty-subtitle {
+    color: #B0B8C0;
+  }
+
+  .section-header {
+    background-color: #34495E;
+    border-bottom-color: #4A5568;
+  }
+
+  .poem-item {
+    border-color: #4A5568;
+  }
+
+  .poem-btn.copy-btn {
+    background-color: #4A5568;
+    color: #B0B8C0;
+    border-color: #4A5568;
+  }
+
+  .interaction-btn {
+    color: #B0B8C0;
+  }
+
+  .floating-btn.secondary {
+    background-color: #2C3E50;
+    color: #667eea;
+  }
+}

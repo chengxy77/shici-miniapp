@@ -1,0 +1,43 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 夜空背景 -->
+  <defs>
+    <linearGradient id="nightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1551;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3a5f8f;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#nightSky)"/>
+
+  <!-- 月亮 -->
+  <circle cx="300" cy="60" r="40" fill="#fffacd" opacity="0.9"/>
+  <circle cx="310" cy="55" r="35" fill="url(#nightSky)"/>
+
+  <!-- 月光效果 -->
+  <ellipse cx="300" cy="250" rx="120" ry="30" fill="rgba(255,250,205,0.2)"/>
+
+  <!-- 窗户轮廓 -->
+  <rect x="50" y="80" width="150" height="180" fill="none" stroke="#8b7355" stroke-width="4"/>
+  <line x1="125" y1="80" x2="125" y2="260" stroke="#8b7355" stroke-width="3"/>
+  <line x1="50" y1="170" x2="200" y2="170" stroke="#8b7355" stroke-width="3"/>
+
+  <!-- 窗台 -->
+  <rect x="40" y="250" width="170" height="20" fill="#8b7355"/>
+  <rect x="35" y="270" width="180" height="30" fill="#6b5945"/>
+
+  <!-- 床的轮廓 -->
+  <rect x="80" y="180" width="90" height="60" fill="#4a3728" opacity="0.8"/>
+  <rect x="80" y="180" width="90" height="10" fill="#fff" opacity="0.6"/>
+
+  <!-- 月光洒在床上 -->
+  <rect x="100" y="190" width="50" height="40" fill="rgba(255,250,205,0.3)"/>
+
+  <!-- 星星 -->
+  <circle cx="50" cy="30" r="2" fill="white" opacity="0.8"/>
+  <circle cx="150" cy="40" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="250" cy="25" r="2" fill="white" opacity="0.7"/>
+  <circle cx="350" cy="35" r="1" fill="white" opacity="0.9"/>
+  <circle cx="380" cy="20" r="1.5" fill="white" opacity="0.5"/>
+
+  <!-- 诗词文字 -->
+  <text x="200" y="290" font-family="serif" font-size="10" text-anchor="middle" fill="rgba(255,255,255,0.6)">床前明月光</text>
+</svg>

@@ -1,0 +1,85 @@
+<view class="container">
+  <view class="header">
+    <text class="main-title">选择游戏模式</text>
+    <text class="sub-title">体验不同的诗词游戏，提升你的古典文学素养</text>
+
+    <!-- 筛选器展示 -->
+    <view class="filter-box">
+      <view class="filter-item">
+        <text class="filter-label">作品类型</text>
+        <view class="filter-select">诗</view>
+      </view>
+      <view class="filter-item">
+        <text class="filter-label">选集类型</text>
+        <view class="filter-select">课本</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="game-grid">
+    <!-- 诗词接龙 -->
+    <view class="card poetry-link" bindtap="navigateToGame" data-game="poetry-link">
+      <view class="icon">🎮</view>
+      <text class="game-title">诗词接龙</text>
+      <text class="tag">单人挑战模式</text>
+      <text class="description">在网格中放置诗句，通过汉字重叠连接诗句，挑战你的诗词记忆和策略思维。</text>
+      <view class="card-footer">
+        <text class="feature">◎ 策略布局</text>
+        <text class="feature">🏆 积分挑战</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 诗词对战 -->
+    <view class="card poetry-battle" bindtap="navigateToGame" data-game="poetry-battle">
+      <view class="icon">⚔️</view>
+      <text class="game-title">诗词对战</text>
+      <text class="tag">双人竞技模式</text>
+      <text class="description">两人轮流接龙，在限定时间内完成诗句接龙，比拼诗词功底和反应速度。</text>
+      <view class="card-footer">
+        <text class="feature">👥 双人对战</text>
+        <text class="feature">⏱ 限时挑战</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 残句补全 -->
+    <view class="card poetry-fill" bindtap="navigateToGame" data-game="poetry-fill">
+      <view class="icon">🧩</view>
+      <text class="game-title">残句补全</text>
+      <text class="tag">单人挑战模式</text>
+      <text class="description">这是一款考验诗词精准记忆的填空游戏，玩家需要补全诗词中缺失的部分。</text>
+      <view class="card-footer">
+        <text class="feature">◎ 填字闯关</text>
+        <text class="feature">🏆 连击奖励</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 诗韵坠 -->
+    <view class="card poetry-drop" bindtap="navigateToGame" data-game="poetry-drop">
+      <view class="icon">🍃</view>
+      <text class="game-title">诗韵坠</text>
+      <text class="tag">物理消除模式</text>
+      <text class="description">引导诗句方块下落堆叠，拦截并消除下落的诗句，在物理互动中体验诗词之美。</text>
+      <view class="card-footer">
+        <text class="feature">◎ 坠落拦截</text>
+        <text class="feature">⚡ 反应速度</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 图片文案生成器 -->
+    <view class="card image-copy-generator" bindtap="navigateToImageCopy">
+      <view class="icon">📸</view>
+      <text class="game-title">图片文案生成器</text>
+      <text class="tag">AI智能创作</text>
+      <text class="description">上传图片，AI自动识别内容并匹配相应诗词，生成富有诗意的文案作品。</text>
+      <view class="card-footer">
+        <text class="feature">🤖 AI识别</text>
+        <text class="feature">📝 智能文案</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+  </view>
+</view>

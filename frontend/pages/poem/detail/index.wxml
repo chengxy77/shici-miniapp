@@ -1,0 +1,362 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="poem-detail">
+    <!-- 将进酒专属背景展示 -->
+    <view class="jiang-jin-jiu-background" wx:if="{{poem.title === '将进酒' || poem.title === '將進酒'}}">
+      <view class="background-title">诗意生成背景</view>
+      <view class="background-subtitle">基于《将进酒》的算法艺术生成</view>
+      <view class="background-gallery">
+        <view class="background-item" wx:for="{{jiangJinJiuBackgrounds}}" wx:key="seed" bindtap="onBackgroundTap" data-seed="{{item.seed}}">
+          <image src="{{item.image}}" class="background-image" mode="aspectFill"></image>
+          <view class="background-info">
+            <text class="background-name">{{item.title}}</text>
+            <text class="background-desc">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+      <button class="generate-btn" bindtap="onGenerateBackground">
+        <text class="generate-icon">🎨</text>
+        <text class="generate-text">生成新的诗意背景</text>
+      </button>
+    </view>
+
+    <!-- 诗词头部信息 -->
+    <view class="poem-header">
+      <view class="title-section">
+        <view class="poem-title">{{poem.title}}</view>
+        <view class="poem-meta">
+          <text class="dynasty">{{poem.dynasty_name || poem.dynasty}}</text>
+          <text class="separator">·</text>
+          <text class="author">{{poem.author_name || poem.author}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button class="action-btn {{isFavorited ? 'favorited' : ''}}" bindtap="toggleFavorite">
+          <text class="icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+          <text class="text">{{isFavorited ? '已收藏' : '收藏'}}</text>
+        </button>
+        <button class="action-btn" bindtap="onShare">
+          <text class="icon">📤</text>
+          <text class="text">分享</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="icon">👁</text>
+        <text class="count">{{formatCount(poem.views_count)}}</text>
+        <text class="label">浏览</text>
+      </view>
+      <view class="stat-item">
+        <text class="icon">❤️</text>
+        <text class="count">{{formatCount(poem.likes_count)}}</text>
+        <text class="label">喜欢</text>
+      </view>
+      <view class="stat-item" wx:if="{{poem.difficulty_level}}">
+        <text class="icon">📚</text>
+        <text class="count">{{difficultyText[poem.difficulty_level - 1]}}</text>
+        <text class="label">难度</text>
+      </view>
+      <view class="stat-item" wx:if="{{poem.grade_range}}">
+        <text class="icon">🎓</text>
+        <text class="count">{{poem.grade_range}}</text>
+        <text class="label">年级</text>
+      </view>
+    </view>
+
+    <!-- 诗词正文 -->
+    <view class="poem-content-section">
+      <view class="section-header">
+        <text class="section-icon">📜</text>
+        <text class="section-title">诗词正文</text>
+        <button class="toggle-pinyin-btn" bindtap="togglePinyin">
+          <text class="toggle-icon">{{showPinyin ? '🔤' : '🔡'}}</text>
+          <text class="toggle-text">{{showPinyin ? '隐藏拼音' : '显示拼音'}}</text>
+        </button>
+      </view>
+      <view class="poem-content">
+        <!-- 带拼音的诗词内容 -->
+        <view class="content-with-pinyin" wx:if="{{showPinyin && poemLinesWithPinyin.length > 0}}">
+          <view class="poem-line" wx:for="{{poemLinesWithPinyin}}" wx:key="index">
+            <view class="line-characters">
+              <view class="char-with-pinyin" wx:for="{{item.pinyin}}" wx:for-item="charItem" wx:key="char">
+                <view class="char-pinyin" wx:if="{{charItem.pinyin}}">{{charItem.pinyin}}</view>
+                <view class="char-text">{{charItem.char}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <!-- 纯文本内容 -->
+        <text class="content-text" wx:else>{{poem.content}}</text>
+
+        <!-- 音频播放按钮 -->
+        <view class="audio-control" wx:if="{{poem.audio_url}}">
+          <button class="audio-btn {{isPlaying ? 'playing' : ''}}" bindtap="toggleAudio">
+            <text class="audio-icon">{{isPlaying ? '⏸️' : '▶️'}}</text>
+            <text class="audio-text">{{isPlaying ? '暂停朗读' : '播放朗读'}}</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作者详细信息 -->
+    <view class="author-info" wx:if="{{authorInfo}}">
+      <view class="section-header">
+        <text class="section-icon">👤</text>
+        <text class="section-title">作者介绍</text>
+        <button class="view-author-btn" bindtap="onViewAuthorDetail">
+          <text class="btn-text">查看详情</text>
+          <text class="btn-arrow">→</text>
+        </button>
+      </view>
+      <view class="author-content" bindtap="onViewAuthorDetail">
+        <view class="author-avatar" wx:if="{{authorInfo.avatar_url}}">
+          <image src="{{authorInfo.avatar_url}}" class="avatar-image" mode="aspectFill"></image>
+        </view>
+        <view class="author-details">
+          <view class="author-name">{{authorInfo.name}} <text class="author-dynasty">{{authorInfo.dynasty}}代</text></view>
+          <view class="author-dates" wx:if="{{authorInfo.birth_year || authorInfo.death_year}}">
+            <text class="life-span">{{authorInfo.birth_year || '?'}} - {{authorInfo.death_year || '?'}}</text>
+            <text class="life-age" wx:if="{{authorInfo.birth_year && authorInfo.death_year}}">
+              （{{getLifeAge(authorInfo.birth_year, authorInfo.death_year)}}岁）
+            </text>
+          </view>
+          <view class="author-bio" wx:if="{{authorInfo.bio}}">{{authorInfo.bio}}</view>
+          <view class="author-stats" wx:if="{{authorInfo.works_count || authorInfo.famous_count}}">
+            <view class="stat-chip" wx:if="{{authorInfo.works_count}}">
+              <text class="chip-label">作品</text>
+              <text class="chip-value">{{authorInfo.works_count}}</text>
+            </view>
+            <view class="stat-chip" wx:if="{{authorInfo.famous_count}}">
+              <text class="chip-label">名篇</text>
+              <text class="chip-value">{{authorInfo.famous_count}}</text>
+            </view>
+          </view>
+          <view class="author-works" wx:if="{{authorInfo.representative_works && authorInfo.representative_works.length > 0}}">
+            <text class="works-label">代表作品：</text>
+            <view class="works-list">
+              <text class="work-item" wx:for="{{authorInfo.representative_works}}" wx:key="*this" bindtap="onWorkTap" data-title="{{item}}">{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 创作背景 -->
+    <view class="poem-background" wx:if="{{poem.background || poem.creation_context}}">
+      <view class="section-header">
+        <text class="section-icon">📚</text>
+        <text class="section-title">创作背景</text>
+      </view>
+      <view class="background-content">
+        <text class="background-text">{{poem.background || poem.creation_context}}</text>
+      </view>
+    </view>
+
+    <!-- 注释 -->
+    <view class="poem-annotation" wx:if="{{poem.annotation || wordAnnotations.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">📝</text>
+        <text class="section-title">词语注释</text>
+      </view>
+      <view class="annotation-content">
+        <!-- 分词注释 -->
+        <view class="word-annotations" wx:if="{{wordAnnotations.length > 0}}">
+          <view class="word-item" wx:for="{{wordAnnotations}}" wx:key="word">
+            <view class="word-highlight">{{item.word}}</view>
+            <view class="word-pronunciation" wx:if="{{item.pinyin}}">[{{item.pinyin}}]</view>
+            <view class="word-meaning">{{item.meaning}}</view>
+          </view>
+        </view>
+        <!-- 整体注释 -->
+        <view class="general-annotation" wx:if="{{poem.annotation}}">
+          <view class="annotation-title">整体注释</view>
+          <text class="annotation-text">{{poem.annotation}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 译文 -->
+    <view class="poem-translation" wx:if="{{poem.translation}}">
+      <view class="section-header">
+        <text class="section-icon">🔄</text>
+        <text class="section-title">白话译文</text>
+      </view>
+      <view class="translation-content">
+        <text class="translation-text">{{poem.translation}}</text>
+      </view>
+    </view>
+
+    <!-- 赏析 -->
+    <view class="poem-appreciation" wx:if="{{poem.appreciation || detailedAnalysis.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">💭</text>
+        <text class="section-title">诗词赏析</text>
+      </view>
+      <view class="appreciation-content">
+        <!-- 分段赏析 -->
+        <view class="detailed-analysis" wx:if="{{detailedAnalysis.length > 0}}">
+          <view class="analysis-tabs">
+            <button class="analysis-tab {{currentAnalysisTab === index ? 'active' : ''}}"
+                    wx:for="{{detailedAnalysis}}"
+                    wx:key="type"
+                    wx:for-index="index"
+                    bindtap="switchAnalysisTab"
+                    data-index="{{index}}">
+              <text class="tab-icon">{{item.icon}}</text>
+              <text class="tab-text">{{item.title}}</text>
+            </button>
+          </view>
+          <view class="analysis-content">
+            <view class="analysis-section">
+              <text class="analysis-text">{{detailedAnalysis[currentAnalysisTab].content}}</text>
+            </view>
+          </view>
+        </view>
+        <!-- 整体赏析 -->
+        <view class="general-appreciation" wx:if="{{poem.appreciation}}">
+          <view class="appreciation-title">整体赏析</view>
+          <text class="appreciation-text">{{poem.appreciation}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签 -->
+    <view class="poem-tags" wx:if="{{poem.tags}}">
+      <view class="section-header">
+        <text class="section-icon">🏷️</text>
+        <text class="section-title">诗词标签</text>
+      </view>
+      <view class="tags-content">
+        <text class="tag-item" wx:for="{{tagList}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 意境描绘 -->
+    <view class="poem-conception" wx:if="{{poem.conception || poem.atmosphere}}">
+      <view class="section-header">
+        <text class="section-icon">🎨</text>
+        <text class="section-title">意境描绘</text>
+      </view>
+      <view class="conception-content">
+        <text class="conception-text">{{poem.conception || poem.atmosphere}}</text>
+      </view>
+    </view>
+
+    <!-- 诗词图片 -->
+    <view class="poem-images" wx:if="{{poem.image_urls && poem.image_urls.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">🖼️</text>
+        <text class="section-title">诗词意境图</text>
+      </view>
+      <view class="images-content">
+        <scroll-view scroll-x="true" class="images-scroll">
+          <view class="image-item" wx:for="{{poem.image_urls}}" wx:key="*this" bindtap="onImagePreview" data-src="{{item}}">
+            <image src="{{item}}" class="poem-image" mode="aspectFill"></image>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 学习信息 -->
+    <view class="learning-info" wx:if="{{poem.grade || poem.level || poem.theme}}">
+      <view class="section-header">
+        <text class="section-icon">🎓</text>
+        <text class="section-title">学习信息</text>
+      </view>
+      <view class="learning-content">
+        <view class="learning-item" wx:if="{{poem.grade}}">
+          <text class="learning-label">适合年级：</text>
+          <text class="learning-value">{{poem.grade}}</text>
+        </view>
+        <view class="learning-item" wx:if="{{poem.level}}">
+          <text class="learning-label">难度等级：</text>
+          <text class="learning-value">{{poem.level}}</text>
+        </view>
+        <view class="learning-item" wx:if="{{poem.theme}}">
+          <text class="learning-label">题材分类：</text>
+          <text class="learning-value">{{poem.theme}}</text>
+        </view>
+        <view class="learning-item" wx:if="{{poem.anthology}}">
+          <text class="learning-label">主题选集：</text>
+          <text class="learning-value">{{poem.anthology}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相关诗词推荐 -->
+    <view class="related-poems" wx:if="{{relatedPoems.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">📚</text>
+        <text class="section-title">相关诗词推荐</text>
+      </view>
+      <view class="related-list">
+        <view class="related-item" wx:for="{{relatedPoems}}" wx:key="id" bindtap="onRelatedPoemTap" data-id="{{item.id}}">
+          <view class="related-title">{{item.title}}</view>
+          <view class="related-author">{{item.author_name}} · {{item.dynasty_name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 学习进度 -->
+    <view class="learning-progress" wx:if="{{learningRecord}}">
+      <view class="section-header">
+        <text class="section-icon">📈</text>
+        <text class="section-title">学习进度</text>
+      </view>
+      <view class="progress-content">
+        <view class="progress-overview">
+          <view class="progress-item">
+            <text class="progress-label">掌握度</text>
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{learningRecord.mastery}}%"></view>
+            </view>
+            <text class="progress-value">{{learningRecord.mastery}}%</text>
+          </view>
+          <view class="progress-item">
+            <text class="progress-label">总学习时长</text>
+            <text class="progress-value">{{formatTime(learningRecord.total_time)}}</text>
+          </view>
+        </view>
+        <view class="progress-stages" wx:if="{{learningRecord.stage_times}}">
+          <text class="stages-title">各阶段学习时长</text>
+          <view class="stage-item" wx:for="{{learningRecord.stage_info}}" wx:key="stage">
+            <text class="stage-name">{{item.name}}</text>
+            <text class="stage-time">{{formatTime(item.time)}}</text>
+          </view>
+        </view>
+        <view class="weak-points" wx:if="{{learningRecord.weak_points && learningRecord.weak_points.length > 0}}">
+          <text class="weak-title">需要加强</text>
+          <view class="weak-tags">
+            <text class="weak-tag" wx:for="{{learningRecord.weak_points}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-actions">
+      <button class="bottom-btn like-btn" bindtap="toggleLike">
+        <text class="btn-icon">{{hasLiked ? '❤️' : '🤍'}}</text>
+        <text class="btn-text">{{hasLiked ? '已喜欢' : '喜欢'}}</text>
+      </button>
+      <button class="bottom-btn comment-btn" bindtap="onComment">
+        <text class="btn-icon">💬</text>
+        <text class="btn-text">评论</text>
+      </button>
+      <button class="bottom-btn more-btn" bindtap="onMore">
+        <text class="btn-icon">⋯</text>
+        <text class="btn-text">更多</text>
+      </button>
+    </view>
+  </view>
+</view>

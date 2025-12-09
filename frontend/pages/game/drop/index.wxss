@@ -1,0 +1,510 @@
+/* 诗韵坠游戏样式 */
+page {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  min-height: 100vh;
+}
+
+.container {
+  padding: 10rpx 10rpx; /* 极少内边距，最大化游戏空间 */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 游戏头部 - 极简设计 */
+.game-header {
+  text-align: center;
+  margin-bottom: 10rpx; /* 大幅减少底部边距 */
+}
+
+.game-title {
+  font-size: 48rpx; /* 进一步减小标题字体 */
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  margin-bottom: 4rpx; /* 最小化底部边距 */
+  text-shadow: 0 4rpx 12rpx rgba(0,0,0,0.2);
+}
+
+.game-subtitle {
+  font-size: 22rpx; /* 减小副标题字体 */
+  color: rgba(255,255,255,0.8);
+  display: block;
+}
+
+/* 游戏统计 - 超紧凑设计 */
+.game-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 8rpx; /* 极少底部边距 */
+  background: rgba(255,255,255,0.15);
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx; /* 最小化内边距 */
+  backdrop-filter: blur(10rpx);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 32rpx; /* 进一步减小字体 */
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2rpx; /* 最小化底部边距 */
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.3);
+}
+
+.stat-label {
+  font-size: 20rpx; /* 减小标签字体 */
+  color: rgba(255,255,255,0.7);
+}
+
+/* 游戏区域 */
+.game-area {
+  flex: 1;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 开始界面 */
+.start-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 600rpx;
+  padding: 40rpx;
+}
+
+.welcome-text {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  display: block;
+  text-align: center;
+}
+
+.game-desc {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-bottom: 60rpx;
+  display: block;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 50rpx;
+  padding: 30rpx 80rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(118,75,162,0.3);
+}
+
+/* 游戏画布 - 填满整个视口 */
+.drop-game {
+  position: relative;
+  height: calc(100vh - 150rpx); /* 填满几乎整个视口，只留少量空间给头部 */
+  width: 100vw; /* 使用全屏宽度 */
+  margin: 0 -5rpx; /* 负边抵消容器内边距 */
+  display: flex;
+  flex-direction: column;
+}
+
+.game-canvas {
+  display: block;
+  background: #262626; /* 深色背景类似网页版 */
+  border: 1rpx solid #444; /* 最小化边框 */
+  border-radius: 0; /* 去除圆角以利用更多空间 */
+  width: 100%;
+  height: 100%; /* 确保填满整个容器 */
+  flex: 1; /* 占用剩余所有空间 */
+}
+
+/* 诗句预览 */
+.preview-overlay {
+  position: absolute;
+  top: 20%; /* 进一步上移，最大化游戏区域 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.preview-content {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 20rpx rgba(0,0,0,0.8);
+}
+
+.preview-line {
+  font-size: 32rpx; /* 进一步减小字体 */
+  margin: 6rpx 0; /* 最小化边距 */
+  font-weight: 700;
+  white-space: nowrap;
+  display: block;
+}
+
+/* 输入区域 - 超紧凑设计 */
+.input-area {
+  background: #fff;
+  padding: 8rpx 12rpx; /* 最小化内边距 */
+  display: flex;
+  align-items: center;
+  gap: 8rpx; /* 最小化间距 */
+  margin-top: 8rpx; /* 最小化上边距 */
+  border-radius: 6rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.poem-input {
+  flex: 1;
+  padding: 10rpx 12rpx; /* 最小化内边距 */
+  border-radius: 4rpx;
+  border: 1rpx solid #ddd;
+  background: #f9f9f9;
+  font-size: 24rpx; /* 进一步减小字体 */
+}
+
+.poem-input:focus {
+  background: #fff;
+  border-color: #3498db;
+}
+
+.submit-btn, .hint-btn {
+  width: 60rpx; /* 进一步减小按钮尺寸 */
+  height: 60rpx;
+  border-radius: 6rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx; /* 进一步减小字体 */
+  color: white;
+}
+
+.submit-btn {
+  background: #3498db;
+}
+
+.hint-btn {
+  background: #f1c40f;
+}
+
+/* 提示信息 - 超紧凑 */
+.hint-area {
+  text-align: center;
+  margin-top: 6rpx; /* 最小化上边距 */
+  padding: 6rpx 8rpx; /* 最小化内边距 */
+}
+
+.hint-text {
+  font-size: 20rpx; /* 进一步减小字体 */
+  color: #7f8c8d;
+  background: #f8f9fa;
+  padding: 6rpx 12rpx; /* 最小化内边距 */
+  border-radius: 12rpx;
+  display: inline-block;
+}
+
+/* 暂停遮罩 */
+.pause-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.pause-content {
+  text-align: center;
+  color: white;
+}
+
+.pause-title {
+  font-size: 48rpx;
+  font-weight: 600;
+  margin-bottom: 40rpx;
+  display: block;
+}
+
+.resume-btn {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  border-radius: 25rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 游戏结束遮罩 */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.game-over-content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  margin: 40rpx;
+}
+
+.game-over-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #e74c3c;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.final-score {
+  font-size: 36rpx;
+  color: #2c3e50;
+  margin-bottom: 40rpx;
+  display: block;
+}
+
+.game-over-actions {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.restart-btn, .menu-btn {
+  padding: 20rpx 30rpx;
+  border-radius: 15rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  color: white;
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  flex: 1;
+}
+
+.menu-btn {
+  background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+  flex: 1;
+}
+
+/* 嵌入式输入区域 - 浮在游戏画布上 */
+.input-area-embedded {
+  position: absolute;
+  bottom: 10rpx;
+  left: 10rpx;
+  right: 10rpx;
+  background: rgba(255,255,255,0.95);
+  padding: 6rpx 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  border-radius: 4rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+  z-index: 60;
+}
+
+/* 嵌入式提示信息 - 浮在游戏画布上 */
+.hint-area-embedded {
+  position: absolute;
+  bottom: 70rpx; /* 在输入区域上方，减少间距 */
+  left: 10rpx;
+  right: 10rpx;
+  text-align: center;
+  z-index: 55;
+}
+
+.hint-area-embedded .hint-text {
+  font-size: 20rpx;
+  color: #fff;
+  background: rgba(0,0,0,0.7);
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  display: inline-block;
+}
+
+/* 控制按钮 */
+.game-controls {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  z-index: 50;
+}
+
+.control-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+}
+
+.pause-btn:active {
+  transform: scale(0.95);
+}
+
+/* 加载状态 */
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  margin: 40rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #e8f4fd;
+  border-top: 6rpx solid #4facfe;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  text-align: center;
+}
+
+/* 错误状态 */
+.error-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  margin: 40rpx;
+  background: rgba(255,245,245,0.95);
+  border-radius: 20rpx;
+  border-bottom: 2rpx solid #fed7d7;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #e53e3e;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .container {
+    padding: 5rpx 5rpx; /* 小屏幕极限减少内边距 */
+  }
+
+  .game-title {
+    font-size: 40rpx; /* 小屏幕进一步减小 */
+  }
+
+  .game-header {
+    margin-bottom: 8rpx;
+  }
+
+  .game-stats {
+    padding: 6rpx 8rpx;
+    margin-bottom: 6rpx;
+  }
+
+  .stat-number {
+    font-size: 28rpx;
+  }
+
+  .stat-label {
+    font-size: 18rpx;
+  }
+
+  .drop-game {
+    height: calc(100vh - 120rpx); /* 小屏幕也填满视口 */
+    margin: 0 -2rpx;
+  }
+
+  .preview-line {
+    font-size: 28rpx;
+  }
+
+  .input-area {
+    padding: 6rpx 8rpx;
+    margin-top: 6rpx;
+  }
+
+  .poem-input {
+    font-size: 22rpx;
+    padding: 8rpx 10rpx;
+  }
+
+  .submit-btn, .hint-btn {
+    width: 50rpx;
+    height: 50rpx;
+    font-size: 20rpx;
+  }
+
+  .hint-text {
+    font-size: 18rpx;
+    padding: 4rpx 8rpx;
+  }
+
+  .welcome-text {
+    font-size: 40rpx;
+  }
+
+  .game-desc {
+    font-size: 26rpx;
+  }
+
+  .game-over-content {
+    margin: 30rpx 20rpx;
+    padding: 40rpx 30rpx;
+  }
+
+  .game-over-actions {
+    flex-direction: column;
+  }
+
+  .restart-btn, .menu-btn {
+    width: 100%;
+    margin-bottom: 15rpx;
+  }
+}

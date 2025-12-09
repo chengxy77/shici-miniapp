@@ -1,0 +1,14 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="70" cy="70" r="70" fill="#f5f5dc"/>
+
+  <!-- 简化的人物头像轮廓 -->
+  <circle cx="70" cy="50" r="20" fill="#d4a574" stroke="#8b7355" stroke-width="1"/>
+  <path d="M70 70C90 70 105 85 105 100H35C35 85 50 70 70 70Z" fill="#d4a574" stroke="#8b7355" stroke-width="1"/>
+
+  <!-- 头饰/头巾 -->
+  <path d="M50 45Q70 30 90 45L90 40Q70 25 50 40Z" fill="#8b4513" stroke="#654321" stroke-width="1"/>
+
+  <!-- 文字标识 -->
+  <text x="70" y="120" font-family="serif" font-size="16" text-anchor="middle" fill="#654321">李白</text>
+</svg>

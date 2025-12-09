@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d/demos/shici/shici1/**)",
+      "Read(//d/demos/shici/chinese-poetry-data/**)",
+      "Bash(mkdir:*)",
+      "Bash(New-Item -Path \"D:\\demos\\shici\\shici_miniapp\\xuqiu.md\" -ItemType File -Force)",
+      "Bash(Test-Path:*)",
+      "Bash(dir:*)",
+      "Bash(test:*)",
+      "Bash(Get-ChildItem -Path \"D:\\demos\\shici\\shici_miniapp\\backend\" -Recurse -File)",
+      "Bash(Select-Object FullName)",
+      "Bash(Sort-Object FullName)",
+      "Bash(npm test:*)",
+      "Bash(findstr:*)",
+      "Bash(npm run test:*)",
+      "Bash(node:*)",
+      "Bash(del:*)",
+      "Bash(if:*)",
+      "Bash(then echo \"exists\")",
+      "Bash(else echo \"missing\")",
+      "Bash(fi:*)",
+      "Bash(curl:*)",
+      "Bash(Start-Process \"http://localhost:3001/api/games/game-stats\")",
+      "Bash(netstat:*)",
+      "Bash(PORT=3001 npm run dev:*)",
+      "Bash(Get-ChildItem -Path \"D:\\demos\\shici\\shici_miniapp\\frontend\\pages\" -Recurse -Directory)",
+      "Bash(Where-Object { $_ame -eq \"index\" })",
+      "Bash(Remove-Item:*)",
+      "Bash(Select-Object Name)",
+      "Read(//d/game/诗词-手机版/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

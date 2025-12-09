@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="header">
+    <text class="title">登录页面</text>
+  </view>
+  <view class="content">
+    <view class="login-area">
+      <text class="description">登录页面内容</text>
+    </view>
+  </view>
+</view>

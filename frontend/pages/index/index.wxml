@@ -1,0 +1,126 @@
+<view class="page-container">
+  <!-- 顶部banner -->
+  <view class="banner">
+    <view class="banner-content">
+      <text class="banner-title">诗词学堂</text>
+      <text class="banner-subtitle">让孩子爱上古诗词</text>
+    </view>
+    <!-- 用CSS背景色替代图片 -->
+    <view class="banner-bg-placeholder"></view>
+  </view>
+
+  <!-- 每日推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">每日推荐</text>
+      <text class="section-more" bindtap="onRefreshRecommend">换一首</text>
+    </view>
+
+    <view class="daily-recommend" wx:if="{{dailyPoem}}" bindtap="onPoemTap" data-id="{{dailyPoem.id}}">
+      <view class="poem-content">
+        <text class="poem-title">{{dailyPoem.title}}</text>
+        <text class="poem-author">—— {{dailyPoem.author_name}}（{{dailyPoem.dynasty_name}}）</text>
+        <text class="poem-excerpt">{{dailyPoem.content}}</text>
+      </view>
+      <view class="poem-actions">
+        <button class="btn-outline btn-small" bindtap="onStartStudy" data-id="{{dailyPoem.id}}" catchtap="onStartStudy">
+          开始学习
+        </button>
+      </view>
+    </view>
+
+    <view class="loading" wx:if="{{!dailyPoem}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">快速开始</text>
+    </view>
+
+    <view class="grid-menu">
+      <view class="grid-item" bindtap="onMenuTap" data-page="poem-list">
+        <view class="grid-icon poem-icon">📚</view>
+        <text class="grid-text">诗词大全</text>
+      </view>
+
+      <view class="grid-item" bindtap="onMenuTap" data-page="game-list">
+        <view class="grid-icon game-icon">🎮</view>
+        <text class="grid-text">诗词游戏</text>
+      </view>
+
+      <view class="grid-item" bindtap="onMenuTap" data-page="study-history">
+        <view class="grid-icon history-icon">📖</view>
+        <text class="grid-text">学习记录</text>
+      </view>
+
+      <view class="grid-item" bindtap="onMenuTap" data-page="favorites">
+        <view class="grid-icon favorite-icon">❤️</view>
+        <text class="grid-text">我的收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习统计 -->
+  <view class="section" wx:if="{{userInfo && learningStats}}">
+    <view class="section-header">
+      <text class="section-title">学习统计</text>
+      <text class="section-more" bindtap="onMoreStats">查看详情</text>
+    </view>
+
+    <view class="stats-container">
+      <view class="stats-item">
+        <text class="stats-number">{{learningStats.total_poems}}</text>
+        <text class="stats-label">学习诗词</text>
+      </view>
+
+      <view class="stats-item">
+        <text class="stats-number">{{learningStats.completed_poems}}</text>
+        <text class="stats-label">已掌握</text>
+      </view>
+
+      <view class="stats-item">
+        <text class="stats-number">{{learningStats.today_duration}}</text>
+        <text class="stats-label">今日学习(分钟)</text>
+      </view>
+
+      <view class="stats-item">
+        <text class="stats-number">{{learningStats.streak_days}}</text>
+        <text class="stats-label">连续学习(天)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门诗词 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门诗词</text>
+      <text class="section-more" bindtap="onMorePopular">查看更多</text>
+    </view>
+
+    <view class="poem-list">
+      <view class="poem-item" wx:for="{{popularPoems}}" wx:key="id" bindtap="onPoemTap" data-id="{{item.id}}">
+        <view class="poem-info">
+          <text class="poem-title">{{item.title}}</text>
+          <text class="poem-meta">{{item.author_name}} · {{item.dynasty_name}}</text>
+          <text class="poem-stats">{{item.views_count}}次阅读</text>
+        </view>
+        <view class="poem-favorite" wx:if="{{item.is_favorited}}">
+          <image class="favorite-icon" src="/assets/images/ui/icons/heart-filled.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 翻页组件 -->
+    <pagination
+      wx:if="{{popularPoems.length > 0 && pagination.total_pages > 1}}"
+      current="{{pagination.current_page}}"
+      total="{{pagination.total_pages}}"
+      simple="{{true}}"
+      bind:change="onPopularPageChange"
+    />
+  </view>
+</view>

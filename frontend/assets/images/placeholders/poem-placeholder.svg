@@ -1,0 +1,22 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="#f5f5f5"/>
+
+  <!-- 装饰性山水轮廓 -->
+  <path d="M0 200L100 150L200 180L300 120L400 160L400 300L0 300Z" fill="#e8e8e8"/>
+  <path d="M0 220L150 170L300 200L400 180L400 300L0 300Z" fill="#dcdcdc"/>
+
+  <!-- 太阳/月亮 -->
+  <circle cx="320" cy="80" r="25" fill="#ffd700" opacity="0.6"/>
+
+  <!-- 诗词文本占位 -->
+  <rect x="50" y="50" width="300" height="80" fill="white" stroke="#ddd" stroke-width="1" rx="8"/>
+  <text x="200" y="80" font-family="serif" font-size="18" text-anchor="middle" fill="#999">诗词内容</text>
+  <text x="200" y="105" font-family="serif" font-size="14" text-anchor="middle" fill="#bbb">— 作者 · 朝代</text>
+
+  <!-- 装饰元素 -->
+  <circle cx="30" cy="30" r="3" fill="#ddd"/>
+  <circle cx="370" cy="30" r="3" fill="#ddd"/>
+  <circle cx="30" cy="270" r="3" fill="#ddd"/>
+  <circle cx="370" cy="270" r="3" fill="#ddd"/>
+</svg>

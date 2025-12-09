@@ -1,0 +1,18 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="70" cy="70" r="70" fill="#f0f0f0"/>
+
+  <!-- 简化的人物头像轮廓 -->
+  <circle cx="70" cy="50" r="20" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <path d="M70 70C90 70 105 85 105 100H35C35 85 50 70 70 70Z" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+
+  <!-- 眉毛（表示忧愁） -->
+  <path d="M55 45L65 48" stroke="#696969" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M75 48L85 45" stroke="#696969" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- 胡须 -->
+  <path d="M60 65Q70 70 80 65" stroke="#696969" stroke-width="1" fill="none"/>
+
+  <!-- 文字标识 -->
+  <text x="70" y="120" font-family="serif" font-size="16" text-anchor="middle" fill="#696969">杜甫</text>
+</svg>

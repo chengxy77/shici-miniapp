@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "接龙历史",
+  "navigationBarBackgroundColor": "#9B59B6",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f8f4e8",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}

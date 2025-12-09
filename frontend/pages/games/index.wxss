@@ -1,0 +1,231 @@
+/* 游戏选择主页面样式 - 参考网页版设计 */
+page {
+  background: #f5f7fa;
+  font-family: "PingFang SC", "Microsoft YaHei", serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 30rpx;
+}
+
+/* 标题区域 */
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  width: 100%;
+}
+
+.main-title {
+  font-size: 72rpx;
+  margin: 20rpx 0;
+  color: #333;
+  font-weight: 700;
+  display: block;
+}
+
+.sub-title {
+  font-size: 36rpx;
+  color: #666;
+  padding: 0 40rpx;
+  display: block;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
+}
+
+.filter-box {
+  background: white;
+  padding: 30rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 16rpx 48rpx rgba(0,0,0,0.05);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  justify-content: center;
+  margin-top: 20rpx;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.filter-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.filter-select {
+  padding: 10rpx 20rpx;
+  border-radius: 12rpx;
+  background: #f8f9fa;
+  color: #333;
+  font-size: 26rpx;
+  border: 1px solid #e9ecef;
+  min-width: 80rpx;
+  text-align: center;
+}
+
+/* 主页卡片网格 */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30rpx;
+  padding-bottom: 40rpx;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.card {
+  border-radius: 32rpx;
+  padding: 40rpx;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  min-height: 400rpx;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.poetry-link {
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+}
+
+.poetry-battle {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+}
+
+.poetry-fill {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.poetry-drop {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.image-copy-generator {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.icon {
+  font-size: 56rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.game-title {
+  margin: 0;
+  font-size: 44rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.tag {
+  font-size: 24rpx;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 20rpx;
+  padding: 8rpx 16rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20rpx;
+  display: inline-block;
+}
+
+.description {
+  font-size: 26rpx;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 40rpx;
+  flex: 1;
+  display: block;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  gap: 20rpx;
+  font-size: 24rpx;
+  align-items: center;
+}
+
+.feature {
+  opacity: 0.9;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .container {
+    padding: 30rpx 20rpx;
+  }
+
+  .game-grid {
+    gap: 20rpx;
+  }
+
+  .filter-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15rpx;
+  }
+
+  .filter-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .main-title {
+    font-size: 60rpx;
+  }
+
+  .sub-title {
+    font-size: 32rpx;
+  }
+
+  .card {
+    min-height: 300rpx;
+    padding: 30rpx;
+  }
+
+  .icon {
+    font-size: 48rpx;
+    margin-bottom: 15rpx;
+  }
+
+  .game-title {
+    font-size: 38rpx;
+  }
+
+  .description {
+    font-size: 24rpx;
+  }
+}
+
+/* 针对更大屏幕的优化 */
+@media (min-width: 1200rpx) {
+  .container {
+    max-width: 800rpx;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,346 @@
+<view class="container">
+  <!-- 头部信息区 -->
+  <view class="header">
+    <view class="title">
+      <text class="title-text">残句补全</text>
+      <view class="difficulty-badge {{selectedDifficulty}}">{{difficultyText}}</view>
+    </view>
+
+    <!-- 进度信息 -->
+    <view class="progress-container">
+      <view class="progress-label">题目进度</view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+      <view class="progress-text">{{currentIndex + 1}}/{{totalQuestions}}</view>
+    </view>
+
+    <!-- 时间和分数 -->
+    <view class="info-container">
+      <view class="info-item">
+        <view class="info-label">剩余时间</view>
+        <view class="info-value">{{timeLeft}}秒</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">当前分数</view>
+        <view class="info-value">{{score}}分</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">正确率</view>
+        <view class="info-value">{{accuracyRate}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏主界面 -->
+  <view class="game-area" wx:if="{{gameStarted}}">
+    <!-- 题目卡片 -->
+    <view class="question-card">
+      <view class="question-header">
+        <view class="question-number">第{{currentIndex + 1}}题</view>
+        <view class="question-type">{{currentQuestion.type}}</view>
+      </view>
+
+      <!-- 诗句显示区域 -->
+      <view class="poem-display">
+        <view class="poem-line" wx:for="{{currentQuestion.displayLines}}" wx:key="index">
+          <view class="char-item" wx:for="{{item}}" wx:for-item="char" wx:key="charIndex">
+            <view
+              class="char-content {{char.isBlank ? 'blank' : ''}} {{char.selected ? 'selected' : ''}}"
+              wx:if="{{!char.isBlank}}"
+            >
+              {{char.text}}
+            </view>
+
+            <!-- 空格处 -->
+            <view
+              class="char-blank {{char.hintUsed ? 'hint-used' : ''}}"
+              wx:if="{{char.isBlank}}"
+              bindtap="onBlankTap"
+              data-blankIndex="{{char.index}}"
+            >
+              <view class="blank-char" wx:if="{{char.selectedChar}}">
+                {{char.selectedChar}}
+              </view>
+              <view class="blank-hint" wx:if="{{char.hint}}">
+                {{char.hint}}
+              </view>
+              <view class="blank-index">{{char.index + 1}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 候选字区 -->
+      <view class="candidates-section" wx:if="{{currentQuestion.candidates}}">
+        <view class="candidates-title">选择正确的字填入空格</view>
+        <view class="candidates-grid">
+          <view
+            class="candidate-item {{item.used ? 'used' : ''}}"
+            wx:for="{{currentQuestion.candidates}}"
+            wx:key="index"
+            bindtap="onCandidateTap"
+            data-candidateIndex="{{index}}"
+          >
+            <view class="candidate-char">{{item.char}}</view>
+            <view class="candidate-pinyin">{{item.pinyin}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button
+          class="action-btn hint-btn {{hintCount <= 0 ? 'disabled' : ''}}"
+          bindtap="useHint"
+          disabled="{{hintCount <= 0}}"
+        >
+          <view class="btn-icon">💡</view>
+          <view class="btn-text">提示({{hintCount}})</view>
+        </button>
+
+        <button class="action-btn submit-btn" bindtap="submitAnswer">
+          <view class="btn-icon">✓</view>
+          <view class="btn-text">提交答案</view>
+        </button>
+
+        <button class="action-btn clear-btn" bindtap="clearAnswer">
+          <view class="btn-icon">↻</view>
+          <view class="btn-text">清空</view>
+        </button>
+
+        <button class="action-btn error-book-btn" bindtap="showErrorBook">
+          <view class="btn-icon">📚</view>
+          <view class="btn-text">错题本</view>
+        </button>
+      </view>
+    </view>
+
+    <!-- 题目信息 -->
+    <view class="question-info">
+      <view class="info-item">
+        <view class="info-label">诗词</view>
+        <view class="info-value">{{currentQuestion.title}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">作者</view>
+        <view class="info-value">{{currentQuestion.authorName}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">朝代</view>
+        <view class="info-value">{{currentQuestion.dynastyName}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏开始界面 -->
+  <scroll-view class="start-screen" scroll-y="true" wx:else>
+    <view class="start-content">
+      <view class="start-title">残句补全</view>
+      <view class="start-desc">通过填空强化诗词关键字记忆，聚焦易错字和生僻字</view>
+
+      <!-- 难度选择 -->
+      <view class="difficulty-selector">
+        <view class="difficulty-title">选择难度</view>
+        <view class="difficulty-options">
+          <view
+            class="difficulty-option {{selectedDifficulty === 'easy' ? 'selected' : ''}}"
+            bindtap="selectDifficulty"
+            data-level="easy"
+          >
+            <view class="option-icon">🌱</view>
+            <view class="option-text">初级</view>
+            <view class="option-desc">简单填空，拼音提示</view>
+            <view class="option-stats">10题 | 3分钟</view>
+          </view>
+
+          <view
+            class="difficulty-option {{selectedDifficulty === 'medium' ? 'selected' : ''}}"
+            bindtap="selectDifficulty"
+            data-level="medium"
+          >
+            <view class="option-icon">🌿</view>
+            <view class="option-text">中级</view>
+            <view class="option-desc">标准填空，部分干扰</view>
+            <view class="option-stats">10题 | 4分钟</view>
+          </view>
+
+          <view
+            class="difficulty-option {{selectedDifficulty === 'hard' ? 'selected' : ''}}"
+            bindtap="selectDifficulty"
+            data-level="hard"
+          >
+            <view class="option-icon">🌳</view>
+            <view class="option-text">高级</view>
+            <view class="option-desc">复杂填空，多重干扰</view>
+            <view class="option-stats">10题 | 5分钟</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 统计信息 -->
+      <view class="stats-preview">
+        <view class="stats-title">历史统计</view>
+        <view class="stats-grid">
+          <view class="stat-item">
+            <view class="stat-value">{{userStats.totalGames || 0}}</view>
+            <view class="stat-label">总游戏</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{userStats.avgScore || 0}}</view>
+            <view class="stat-label">平均分</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{userStats.bestScore || 0}}</view>
+            <view class="stat-label">最高分</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{userStats.errorCount || 0}}</view>
+            <view class="stat-label">错题数</view>
+          </view>
+        </view>
+      </view>
+
+      <button class="start-btn" bindtap="startGame">开始挑战</button>
+    </view>
+  </scroll-view>
+
+  <!-- 游戏结束界面 -->
+  <view class="game-over" wx:if="{{gameEnded}}">
+    <view class="result-container">
+      <view class="result-title {{gameWon ? 'win' : 'lose'}}">
+        {{gameWon ? '挑战成功！' : '再接再厉！'}}
+      </view>
+
+      <view class="result-score">
+        <view class="score-item">
+          <view class="score-label">最终得分</view>
+          <view class="score-value">{{score}}分</view>
+        </view>
+        <view class="score-stars">
+          <view
+            class="star {{index < starCount ? 'active' : ''}}"
+            wx:for="{{[1, 2, 3]}}"
+            wx:key="*this"
+          >★</view>
+        </view>
+      </view>
+
+      <view class="result-stats">
+        <view class="stat-row">
+          <view class="stat-cell">
+            <view class="stat-value">{{correctCount}}</view>
+            <view class="stat-label">正确</view>
+          </view>
+          <view class="stat-cell">
+            <view class="stat-value">{{errorCount}}</view>
+            <view class="stat-label">错误</view>
+          </view>
+          <view class="stat-cell">
+            <view class="stat-value">{{accuracyRate}}%</view>
+            <view class="stat-label">正确率</view>
+          </view>
+        </view>
+        <view class="stat-row">
+          <view class="stat-cell">
+            <view class="stat-value">{{gameTime}}秒</view>
+            <view class="stat-label">用时</view>
+          </view>
+          <view class="stat-cell">
+            <view class="stat-value">{{hintUsed}}</view>
+            <view class="stat-label">提示使用</view>
+          </view>
+          <view class="stat-cell">
+            <view class="stat-value">{{errorQuestions.length}}</view>
+            <view class="stat-label">错题</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 错题回顾 -->
+      <view class="error-review" wx:if="{{errorQuestions.length > 0}}">
+        <view class="error-title">错题回顾</view>
+        <view class="error-list">
+          <view
+            class="error-item"
+            wx:for="{{errorQuestions}}"
+            wx:key="id"
+            bindtap="reviewError"
+            data-error="{{item}}"
+          >
+            <view class="error-poem">{{item.title}}</view>
+            <view class="error-text">{{item.questionText}}</view>
+            <view class="error-correction">
+              正确：<text class="correct">{{item.correctAnswer}}</text>
+              你的：<text class="wrong">{{item.userAnswer}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-buttons">
+        <button class="result-btn" bindtap="reviewErrors" wx:if="{{errorQuestions.length > 0}}">
+          查看错题
+        </button>
+        <button class="result-btn" bindtap="restartGame">再来一局</button>
+        <button class="result-btn secondary" bindtap="backToMenu">返回首页</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示弹窗 -->
+  <view class="hint-modal" wx:if="{{showHintModal}}">
+    <view class="hint-container">
+      <view class="hint-title">提示</view>
+      <view class="hint-content">{{hintContent}}</view>
+      <view class="hint-explanation" wx:if="{{hintExplanation}}">
+        <text>解析：{{hintExplanation}}</text>
+      </view>
+      <button class="hint-close" bindtap="closeHint">知道了</button>
+    </view>
+  </view>
+
+  <!-- 错题本界面 -->
+  <view class="error-book-modal" wx:if="{{showErrorBook}}">
+    <view class="error-book-container">
+      <view class="error-book-header">
+        <view class="error-book-title">错题本</view>
+        <button class="close-btn" bindtap="closeErrorBook">×</button>
+      </view>
+
+      <view class="error-book-stats">
+        <view class="error-stat">
+          <view class="error-stat-value">{{errorBook.length}}</view>
+          <view class="error-stat-label">总错题</view>
+        </view>
+        <view class="error-stat">
+          <view class="error-stat-value">{{masteredCount}}</view>
+          <view class="error-stat-label">已掌握</view>
+        </view>
+      </view>
+
+      <scroll-view class="error-book-list" scroll-y="true">
+        <view
+          class="error-book-item {{item.mastered ? 'mastered' : ''}}"
+          wx:for="{{errorBook}}"
+          wx:key="id"
+          bindtap="practiceError"
+          data-error="{{item}}"
+        >
+          <view class="error-book-poem">{{item.title}} - {{item.authorName}}</view>
+          <view class="error-book-text">{{item.questionText}}</view>
+          <view class="error-book-correction">
+            正确答案：<text class="correct">{{item.correctAnswer}}</text>
+          </view>
+          <view class="error-book-status">
+            {{item.mastered ? '已掌握' : '需练习'}}
+          </view>
+        </view>
+      </scroll-view>
+
+      <button class="practice-all-btn" bindtap="practiceAllErrors" wx:if="{{errorBook.length > 0}}">
+        练习全部错题
+      </button>
+    </view>
+  </view>
+</view>

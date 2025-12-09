@@ -1,0 +1,488 @@
+/* 残句补全游戏样式 */
+page {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+  min-height: 100vh;
+}
+
+.container {
+  padding: 40rpx 30rpx;
+  min-height: 100vh;
+}
+
+/* 游戏头部 */
+.game-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.game-title {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.game-subtitle {
+  font-size: 28rpx;
+  color: #546e7a;
+  display: block;
+}
+
+/* 游戏统计 */
+.game-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40rpx;
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #27ae60;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #7f8c8d;
+}
+
+/* 游戏区域 */
+.game-area {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  min-height: 600rpx;
+  position: relative;
+}
+
+/* 开始界面 */
+.start-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 500rpx;
+}
+
+.welcome-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.game-desc {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-bottom: 60rpx;
+  display: block;
+  line-height: 1.5;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  border-radius: 50rpx;
+  padding: 30rpx 80rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(56,239,125,0.3);
+}
+
+/* 问题区域 */
+.question-section {
+  position: relative;
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #ecf0f1;
+  border-radius: 4rpx;
+  margin-bottom: 40rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+/* 问题卡片 */
+.question-card {
+  text-align: center;
+}
+
+.poem-info {
+  margin-bottom: 40rpx;
+}
+
+.poem-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.poem-author {
+  font-size: 26rpx;
+  color: #7f8c8d;
+  display: block;
+}
+
+/* 诗句内容 */
+.poem-content {
+  margin-bottom: 60rpx;
+}
+
+.poem-line {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+
+.normal-char {
+  font-size: 32rpx;
+  color: #2c3e50;
+  margin: 0 4rpx;
+  line-height: 1.8;
+}
+
+.blank-char {
+  font-size: 32rpx;
+  color: #e74c3c;
+  margin: 0 4rpx;
+  line-height: 1.8;
+  background: #ffebeb;
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx;
+  font-weight: 600;
+  min-width: 40rpx;
+  text-align: center;
+  border: 2rpx solid #e74c3c;
+}
+
+/* 选项区域 */
+.options-container {
+  margin-bottom: 40rpx;
+}
+
+.options-title {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  max-width: 400rpx;
+  margin: 0 auto;
+}
+
+.option-item {
+  padding: 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: center;
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.option-item.selected {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+  color: white;
+  border-color: #38ef7d;
+  transform: scale(1.05);
+}
+
+/* 控制按钮 */
+.control-buttons {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-hint, .btn-skip, .btn-submit {
+  padding: 24rpx 32rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  color: white;
+}
+
+.btn-hint {
+  background: #f39c12;
+  flex: 1;
+}
+
+.btn-hint[disabled] {
+  background: #bdc3c7;
+  opacity: 0.6;
+}
+
+.btn-skip {
+  background: #95a5a6;
+  flex: 1;
+}
+
+.btn-submit {
+  background: #27ae60;
+  flex: 1.5;
+}
+
+.btn-submit.disabled {
+  background: #bdc3c7;
+  opacity: 0.6;
+}
+
+.btn-submit.active {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20rpx rgba(56,239,125,0.4); }
+  to { box-shadow: 0 0 30rpx rgba(56,239,125,0.8); }
+}
+
+/* 结果弹窗 */
+.result-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  margin: 40rpx;
+  max-width: 600rpx;
+  width: 100%;
+}
+
+.result-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  font-weight: bold;
+  margin: 0 auto 30rpx;
+}
+
+.result-icon.correct {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+}
+
+.result-icon.incorrect {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+  color: white;
+}
+
+.result-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.result-text {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  display: block;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+}
+
+.correct-answer {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.correct-label {
+  font-size: 24rpx;
+  color: #7f8c8d;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.correct-text {
+  font-size: 30rpx;
+  color: #e74c3c;
+  font-weight: 600;
+  display: block;
+}
+
+.result-stats {
+  margin-bottom: 30rpx;
+}
+
+.stat-text {
+  font-size: 28rpx;
+  color: #27ae60;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.combo-text {
+  font-size: 32rpx;
+  color: #f39c12;
+  font-weight: 700;
+  display: block;
+  animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 60%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10rpx); }
+  80% { transform: translateY(-5rpx); }
+}
+
+.btn-continue {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16rpx;
+  padding: 30rpx 60rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  width: 100%;
+}
+
+/* 加载状态 */
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  margin: 40rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #e8f5e8;
+  border-top: 6rpx solid #38ef7d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  text-align: center;
+}
+
+/* 错误状态 */
+.error-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  margin: 40rpx;
+  background: rgba(255,245,245,0.95);
+  border-radius: 20rpx;
+  border-bottom: 2rpx solid #fed7d7;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #e53e3e;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .container {
+    padding: 30rpx 20rpx;
+  }
+
+  .game-title {
+    font-size: 60rpx;
+  }
+
+  .game-stats {
+    padding: 20rpx 15rpx;
+  }
+
+  .stat-number {
+    font-size: 40rpx;
+  }
+
+  .options-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15rpx;
+  }
+
+  .option-item {
+    padding: 25rpx;
+    font-size: 32rpx;
+  }
+
+  .control-buttons {
+    flex-direction: column;
+  }
+
+  .btn-hint, .btn-skip, .btn-submit {
+    width: 100%;
+  }
+
+  .modal-content {
+    margin: 30rpx 20rpx;
+    padding: 40rpx 30rpx;
+  }
+}

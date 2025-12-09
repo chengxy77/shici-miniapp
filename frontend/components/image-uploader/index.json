@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {},
+  "options": {
+    "styleIsolation": "apply-shared",
+    "virtualHost": true
+  }
+}

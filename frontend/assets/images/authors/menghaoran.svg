@@ -1,0 +1,15 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="70" cy="70" r="70" fill="#e6f3ff"/>
+
+  <!-- 简化的人物头像轮廓 -->
+  <circle cx="70" cy="50" r="20" fill="#87ceeb" stroke="#4682b4" stroke-width="1"/>
+  <path d="M70 70C90 70 105 85 105 100H35C35 85 50 70 70 70Z" fill="#87ceeb" stroke="#4682b4" stroke-width="1"/>
+
+  <!-- 山水背景（表现山水田园诗人） -->
+  <path d="M20 100L40 85L60 95L80 80L100 90L120 75" stroke="#4682b4" stroke-width="1" fill="none" opacity="0.5"/>
+  <circle cx="25" cy="25" r="3" fill="#ffd700" opacity="0.6"/>
+
+  <!-- 文字标识 -->
+  <text x="70" y="120" font-family="serif" font-size="14" text-anchor="middle" fill="#4682b4">孟浩然</text>
+</svg>

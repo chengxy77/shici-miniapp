@@ -1,0 +1,261 @@
+<!--pages/image-copy/index.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="title">图片文案生成器</view>
+    <view class="subtitle">用AI读懂图片，用诗词表达心情</view>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+
+    <!-- 上传区域 -->
+    <view class="upload-section" wx:if="{{currentStep === 0}}">
+      <view class="upload-area {{uploadStatus === 'uploading' ? 'uploading' : ''}}"
+            bindtap="chooseImage"
+            hover-class="upload-hover">
+
+        <!-- 上传图标 -->
+        <view class="upload-icon" wx:if="{{!imageLocalPath}}">
+          <text class="iconfont icon-camera">📷</text>
+        </view>
+
+        <!-- 已选择的图片 -->
+        <view class="preview-image" wx:if="{{imageLocalPath}}">
+          <image src="{{imageLocalPath}}" mode="aspectFit" class="preview-img"></image>
+          <view class="image-size">{{imageSizeFormatted}}</view>
+        </view>
+
+        <!-- 上传提示 -->
+        <view class="upload-text" wx:if="{{!imageLocalPath}}">
+          <text>点击或拖拽上传图片</text>
+        </view>
+        <view class="upload-tip" wx:if="{{!imageLocalPath}}">
+          <text>支持 {{uploadConfig.supportedFormatsStr}} 格式，最大{{uploadConfig.maxFileSizeMB}}MB</text>
+        </view>
+
+        <!-- 重新选择按钮 -->
+        <view class="reselect-btn" wx:if="{{imageLocalPath && uploadStatus === 'error'}}">
+          <button size="mini" bindtap="resetImage">重新选择</button>
+        </view>
+      </view>
+
+      <!-- 错误提示 -->
+      <view class="error-message" wx:if="{{errorMessage}}">
+        <text>{{errorMessage}}</text>
+      </view>
+    </view>
+
+    <!-- 处理中状态 -->
+    <view class="processing-section" wx:if="{{currentStep === 1}}">
+      <view class="processing-animation">
+        <view class="spinner"></view>
+      </view>
+      <view class="processing-text">
+        <text>AI正在分析图片内容...</text>
+        <text class="processing-subtitle">预计需要10-30秒，请稍候</text>
+      </view>
+
+      <!-- 处理进度 -->
+      <view class="processing-steps">
+        <view class="step-item active">
+          <view class="step-icon">✓</view>
+          <text>图片上传</text>
+        </view>
+        <view class="step-item active">
+          <view class="step-icon processing">
+            <view class="step-spinner"></view>
+          </view>
+          <text>AI识别</text>
+        </view>
+        <view class="step-item">
+          <view class="step-icon">3</view>
+          <text>诗词匹配</text>
+        </view>
+        <view class="step-item">
+          <view class="step-icon">4</view>
+          <text>文案生成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 结果展示区域 -->
+    <view class="result-section" wx:if="{{currentStep === 3}}">
+
+      <!-- AI识别结果 -->
+      <view class="result-card">
+        <view class="card-title">
+          <view class="title-indicator"></view>
+          <text>AI识别结果</text>
+        </view>
+        <view class="ai-description">
+          <text class="description-text">{{aiDescription.content}}</text>
+          <view class="description-tags">
+            <text class="tag">{{aiDescription.mood}}</text>
+            <text class="tag">{{aiDescription.lighting}}</text>
+            <text class="tag">{{aiDescription.colors}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 匹配的诗词 -->
+      <view class="result-card" wx:if="{{matchedPoems.length > 0}}">
+        <view class="card-title">
+          <view class="title-indicator"></view>
+          <text>匹配诗词</text>
+        </view>
+        <view class="poems-list">
+          <view class="poem-item" wx:for="{{matchedPoems}}" wx:key="poem_id">
+            <view class="poem-header">
+              <text class="poem-title">{{item.title}}</text>
+              <text class="poem-author">{{item.author}}</text>
+              <text class="poem-dynasty">{{item.dynasty}}</text>
+              <text class="poem-similarity">相似度 {{item.similarityFormatted}}</text>
+            </view>
+            <view class="poem-content">
+              <text>{{item.content}}</text>
+            </view>
+            <view class="poem-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+              <text class="poem-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 生成文案按钮 -->
+      <view class="generate-copy-section" wx:if="{{matchedPoems.length > 0 && !generatedCopy}}">
+        <button class="action-btn primary generate-btn" bindtap="generateCopy">
+          <text class="btn-icon">✨</text>
+          <text>生成文案</text>
+        </button>
+        <text class="generate-tip">点击生成优美的诗词文案</text>
+      </view>
+
+      <!-- 生成的文案 -->
+      <view class="result-card generated-copy" wx:if="{{generatedCopy}}">
+        <view class="card-title">
+          <view class="title-indicator"></view>
+          <text>生成的文案</text>
+        </view>
+        <view class="copy-content">
+          <text class="copy-text">{{generatedCopy}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button class="action-btn primary" bindtap="copyToClipboard" wx:if="{{generatedCopy}}">
+          <text class="btn-icon">📋</text>
+          <text>复制文案</text>
+        </button>
+        <button class="action-btn secondary" bindtap="regenerateCopy">
+          <text class="btn-icon">🔄</text>
+          <text>重新生成</text>
+        </button>
+        <button class="action-btn secondary" bindtap="resetImage">
+          <text class="btn-icon">📷</text>
+          <text>换一张图片</text>
+        </button>
+        <button class="action-btn secondary" open-type="share">
+          <text class="btn-icon">📤</text>
+          <text>分享</text>
+        </button>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 历史记录入口 -->
+  <view class="history-toggle" bindtap="toggleHistory">
+    <text class="history-text">历史记录</text>
+    <text class="history-icon {{showHistory ? 'expanded' : ''}}">▼</text>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-section" wx:if="{{showHistory}}">
+    <view class="history-header">
+      <text class="history-title">最近生成</text>
+      <button class="refresh-btn" bindtap="getHistory">
+        <text class="refresh-icon">🔄</text>
+      </button>
+    </view>
+
+    <view class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="history-item"
+            wx:for="{{historyList}}"
+            wx:key="upload_id"
+            bindtap="viewHistoryItem"
+            data-upload-id="{{item.upload_id}}">
+
+        <image src="{{item.image_url}}" mode="aspectFill" class="history-image"></image>
+
+        <view class="history-content">
+          <view class="history-time">{{item.create_time}}</view>
+          <view class="history-copy">{{item.generated_copy || '处理中...'}}</view>
+          <view class="history-status {{item.status === 2 ? 'success' : item.status === 3 ? 'error' : 'processing'}}">
+            <text wx:if="{{item.status === 1}}">处理中</text>
+            <text wx:if="{{item.status === 2}}">已完成</text>
+            <text wx:if="{{item.status === 3}}">失败</text>
+          </view>
+        </view>
+
+        <view class="history-actions" catchtap="stopPropagation">
+          <button class="history-delete-btn"
+                  bindtap="deleteHistoryItem"
+                  data-upload-id="{{item.upload_id}}">
+            <text>删除</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-history" wx:if="{{historyList.length === 0}}">
+      <text class="empty-text">暂无历史记录</text>
+    </view>
+  </view>
+
+  <!-- 使用指南 -->
+  <view class="guide-section">
+    <view class="guide-title">使用指南</view>
+    <view class="guide-list">
+      <view class="guide-item">
+        <text class="guide-number">1</text>
+        <text class="guide-text">上传一张风景、建筑或生活场景的照片</text>
+      </view>
+      <view class="guide-item">
+        <text class="guide-number">2</text>
+        <text class="guide-text">AI自动识别图片内容和氛围</text>
+      </view>
+      <view class="guide-item">
+        <text class="guide-number">3</text>
+        <text class="guide-text">系统智能匹配意境相符的古典诗词</text>
+      </view>
+      <view class="guide-item">
+        <text class="guide-number">4</text>
+        <text class="guide-text">生成优美文案，可用于朋友圈、微博等</text>
+      </view>
+    </view>
+
+    <view class="guide-tips">
+      <view class="tip-title">小贴士</view>
+      <text>• 避免上传人物照片，优先选择自然风光</text>
+      <text>• 图片清晰度越高，识别效果越好</text>
+      <text>• 生成的文案可以自由修改和分享</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 加载遮罩 -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-content">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">{{currentStep === 1 ? 'AI处理中...' : '上传中...'}}</text>
+  </view>
+</view>
+
+<!-- 加载提示 -->
+<view class="loading-tips" wx:if="{{currentStep === 1}}">
+  <text>AI识别需要时间，请耐心等待</text>
+  <text>预计处理时间：10-30秒</text>
+</view>

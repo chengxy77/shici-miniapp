@@ -1,0 +1,290 @@
+<!--components/ai-result/index.wxml-->
+<view class="ai-result-container {{loading ? 'loading' : ''}} {{error ? 'error' : ''}}">
+
+  <!-- 处理进度 -->
+  <view class="processing-progress" wx:if="{{currentStep > 0 && currentStep < 4}}">
+    <view class="progress-title">
+      <text class="title-text">AI处理进度</text>
+      <text class="progress-text">{{currentStep}}/4</text>
+    </view>
+
+    <view class="progress-steps">
+      <view class="progress-item {{item.completed ? 'completed' : currentStep >= item.id ? 'active' : ''}}"
+            wx:for="{{processingSteps}}"
+            wx:key="id">
+        <view class="step-circle">
+          <text class="step-number">{{item.completed ? '✓' : item.id}}</text>
+        </view>
+        <text class="step-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="loading-spinner"></view>
+    </view>
+    <view class="loading-text">
+      <text class="loading-title">AI正在处理中...</text>
+      <text class="loading-subtitle">请稍候，预计需要10-30秒</text>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-container" wx:if="{{error && !loading}}">
+    <view class="error-icon">
+      <text class="error-emoji">❌</text>
+    </view>
+    <view class="error-content">
+      <text class="error-title">处理失败</text>
+      <text class="error-message">{{errorMessage}}</text>
+    </view>
+    <view class="error-actions">
+      <button class="retry-btn" bindtap="onRetry" size="default">
+        <text class="btn-icon">🔄</text>
+        <text>重新尝试</text>
+      </button>
+      <button class="reset-btn" bindtap="reset" size="default">
+        <text class="btn-icon">↻</text>
+        <text>重新开始</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- AI识别结果 -->
+  <view class="ai-description-section" wx:if="{{showAiDescription && aiDescription && currentStep >= 2}}">
+    <view class="section-header" bindtap="scrollToSection" data-section="ai-description">
+      <view class="header-title">
+        <view class="title-indicator ai"></view>
+        <text>AI识别结果</text>
+      </view>
+      <view class="header-badge">
+        <text class="badge-text">智能分析</text>
+      </view>
+    </view>
+
+    <view class="ai-description-content">
+      <view class="description-main">
+        <text class="description-text">{{aiDescription.content}}</text>
+      </view>
+
+      <!-- 特征标签 -->
+      <view class="feature-tags">
+        <view class="tag-group">
+          <text class="tag-label">氛围</text>
+          <text class="tag-value mood" style="color: {{getMoodColor(aiDescription.mood)}}">{{aiDescription.mood}}</text>
+        </view>
+
+        <view class="tag-group">
+          <text class="tag-label">光线</text>
+          <text class="tag-value lighting" style="color: {{getLightingColor(aiDescription.lighting)}}">{{aiDescription.lighting}}</text>
+        </view>
+
+        <view class="tag-group">
+          <text class="tag-label">色彩</text>
+          <text class="tag-value colors">{{aiDescription.colors}}</text>
+        </view>
+
+        <view class="tag-group">
+          <text class="tag-label">场景</text>
+          <text class="tag-value scene">{{aiDescription.scene}}</text>
+        </view>
+
+        <view class="tag-group" wx:if="{{aiDescription.time_of_day}}">
+          <text class="tag-label">时间</text>
+          <text class="tag-value time">{{aiDescription.time_of_day}}</text>
+        </view>
+
+        <view class="tag-group" wx:if="{{aiDescription.weather}}">
+          <text class="tag-label">天气</text>
+          <text class="tag-value weather">{{aiDescription.weather}}</text>
+        </view>
+      </view>
+
+      <!-- 元素列表 -->
+      <view class="elements-list" wx:if="{{aiDescription.elements && aiDescription.elements.length > 0}}">
+        <text class="elements-title">识别元素</text>
+        <view class="elements-grid">
+          <text class="element-item"
+                wx:for="{{aiDescription.elements}}"
+                wx:key="*this"
+                style="background-color: {{getTagColor(index)}}26; color: {{getTagColor(index)}}">
+            {{item}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 匹配的诗词 -->
+  <view class="matched-poems-section" wx:if="{{showMatchedPoems && matchedPoems.length > 0 && currentStep >= 3}}">
+    <view class="section-header" bindtap="scrollToSection" data-section="matched-poems">
+      <view class="header-title">
+        <view class="title-indicator poems"></view>
+        <text>匹配诗词</text>
+        <text class="poem-count">({{matchedPoems.length}}首)</text>
+      </view>
+      <view class="header-badge">
+        <text class="badge-text">向量搜索</text>
+      </view>
+    </view>
+
+    <view class="poems-list">
+      <view class="poem-item {{selectedPoemIndex === index ? 'selected' : ''}}"
+            wx:for="{{matchedPoems}}"
+            wx:key="poem_id"
+            bindtap="selectPoem"
+            data-index="{{index}}">
+
+        <!-- 诗词头部 -->
+        <view class="poem-header">
+          <view class="poem-info">
+            <text class="poem-title">{{item.title}}</text>
+            <text class="poem-meta">{{item.author}} · {{item.dynasty}}</text>
+          </view>
+          <view class="poem-actions">
+            <view class="similarity-score">
+              <text class="score-text">{{formatSimilarity(item.similarity)}}%</text>
+              <text class="score-label">匹配度</text>
+            </view>
+            <button class="poem-favorite-btn" bindtap="onFavoritePoem" data-index="{{index}}">
+              <text class="favorite-icon">{{favorited ? '❤️' : '🤍'}}</text>
+            </button>
+          </view>
+        </view>
+
+        <!-- 诗词内容 -->
+        <view class="poem-content">
+          <text class="content-text">{{poemExpanded.includes(index) ? item.content : truncateText(item.content, 80)}}</text>
+          <view class="content-expand"
+                wx:if="{{item.content.length > 80}}"
+                bindtap="togglePoemDetail"
+                data-index="{{index}}">
+            <text class="expand-text">{{poemExpanded.includes(index) ? '收起' : '展开'}}</text>
+            <text class="expand-icon">{{poemExpanded.includes(index) ? '▲' : '▼'}}</text>
+          </view>
+        </view>
+
+        <!-- 诗词标签 -->
+        <view class="poem-tags" wx:if="{{generatePoemTags(item).length > 0}}">
+          <text class="poem-tag"
+                wx:for="{{generatePoemTags(item)}}"
+                wx:for-item="tag"
+                wx:key="*this"
+                style="background-color: {{getTagColor(index)}}26; color: {{getTagColor(index)}}">
+            {{tag}}
+          </text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="poem-buttons">
+          <button class="poem-btn detail-btn" bindtap="onViewPoemDetail" data-index="{{index}}">
+            <text class="btn-icon">📖</text>
+            <text>查看详情</text>
+          </button>
+          <button class="poem-btn copy-btn" bindtap="copyToClipboard" data-index="{{index}}">
+            <text class="btn-icon">📋</text>
+            <text>复制诗句</text>
+          </button>
+        </view>
+
+        <!-- 选中标记 -->
+        <view class="selected-mark" wx:if="{{selectedPoemIndex === index}}">
+          <text class="selected-text">已选中</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成的文案 -->
+  <view class="generated-copy-section" wx:if="{{showGeneratedCopy && generatedCopy && currentStep >= 4}}">
+    <view class="section-header" bindtap="scrollToSection" data-section="generated-copy">
+      <view class="header-title">
+        <view class="title-indicator copy"></view>
+        <text>生成的文案</text>
+      </view>
+      <view class="header-badge">
+        <text class="badge-text">AI创作</text>
+      </view>
+    </view>
+
+    <view class="generated-copy-content">
+      <!-- 文案主体 -->
+      <view class="copy-main">
+        <text class="copy-text">{{generatedCopy}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="copy-actions" wx:if="{{showActions}}">
+        <button class="copy-action-btn primary {{copySuccess ? 'success' : ''}}" bindtap="copyToClipboard">
+          <text class="btn-icon">{{copySuccess ? '✓' : '📋'}}</text>
+          <text>{{copySuccess ? '已复制' : '复制文案'}}</text>
+        </button>
+
+        <button class="copy-action-btn secondary" bindtap="onShare" wx:if="{{shareable}}">
+          <text class="btn-icon">📤</text>
+          <text>分享</text>
+        </button>
+
+        <button class="copy-action-btn secondary" bindtap="onRegenerate" wx:if="{{regenerable}}">
+          <text class="btn-icon">🔄</text>
+          <text>重新生成</text>
+        </button>
+
+        <button class="copy-action-btn secondary" bindtap="saveImage">
+          <text class="btn-icon">💾</text>
+          <text>保存图片</text>
+        </button>
+      </view>
+
+      <!-- 互动按钮 -->
+      <view class="interaction-actions">
+        <button class="interaction-btn {{liked ? 'active' : ''}}" bindtap="onLike">
+          <text class="interaction-icon">{{liked ? '❤️' : '🤍'}}</text>
+          <text class="interaction-text">点赞</text>
+        </button>
+
+        <button class="interaction-btn {{favorited ? 'active' : ''}}" bindtap="onFavorite">
+          <text class="interaction-icon">{{favorited ? '⭐' : '☆'}}</text>
+          <text class="interaction-text">收藏</text>
+        </button>
+
+        <button class="interaction-btn" bindtap="onShare" wx:if="{{shareable}}">
+          <text class="interaction-icon">📤</text>
+          <text class="interaction-text">分享</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && !error && !aiDescription && matchedPoems.length === 0 && !generatedCopy}}">
+    <view class="empty-icon">
+      <text class="empty-emoji">🔍</text>
+    </view>
+    <view class="empty-content">
+      <text class="empty-title">暂无结果</text>
+      <text class="empty-subtitle">请上传图片开始AI分析</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 浮动操作按钮 -->
+<view class="floating-actions" wx:if="{{generatedCopy && showActions}}">
+  <button class="floating-btn primary" bindtap="copyToClipboard">
+    <text class="floating-icon">📋</text>
+    <text class="floating-label">复制</text>
+  </button>
+
+  <button class="floating-btn secondary" bindtap="onRegenerate" wx:if="{{regenerable}}">
+    <text class="floating-icon">🔄</text>
+    <text class="floating-label">重生成</text>
+  </button>
+
+  <button class="floating-btn secondary" bindtap="onShare" wx:if="{{shareable}}">
+    <text class="floating-icon">📤</text>
+    <text class="floating-label">分享</text>
+  </button>
+</view>

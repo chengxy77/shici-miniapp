@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="game-header">
+    <text class="game-title">诗词接龙</text>
+    <text class="game-subtitle">在网格中放置诗句，通过汉字重叠连接诗句</text>
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载诗词数据...</text>
+  </view>
+
+  <view wx:if="{{loadError}}" class="error-container">
+    <text class="error-text">{{loadError}}</text>
+  </view>
+
+  <scroll-view wx:else class="game-area" scroll-x="{{true}}" scroll-y="{{true}}" scroll-into-view="{{scrollIntoView}}" scroll-left="{{scrollLeft}}" scroll-top="{{scrollTop}}" bindscroll="onScroll">
+    <!-- 动态生成的方块将放在这里 -->
+    <view class="grid-container" style="width: {{gridWidth}}rpx; height: {{gridHeight}}rpx;">
+      <view
+        wx:for="{{gridCells}}"
+        wx:key="id"
+        class="grid-cell {{item.color}} {{item.isNew ? 'cell-new' : ''}}"
+        style="left: {{item.x * CELL_SIZE}}rpx; top: {{item.y * CELL_SIZE}}rpx;"
+        data-x="{{item.x}}"
+        data-y="{{item.y}}"
+      >
+        {{item.char}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="controls">
+    <view class="input-group">
+      <input
+        class="poem-input"
+        id="poemInput"
+        placeholder="输入五言或七言诗句..."
+        value="{{inputText}}"
+        bindinput="onInputChange"
+      />
+    </view>
+    <view class="button-group">
+      <button class="btn-submit" bindtap="submitPoem">⚡ 放置</button>
+      <button class="btn-hint" bindtap="autoMatch">💡 提示</button>
+      <button class="btn-center" bindtap="centerView" title="回到中心">🎯</button>
+    </view>
+    <view class="history-list">
+      {{gameMessage}}
+    </view>
+  </view>
+</view>

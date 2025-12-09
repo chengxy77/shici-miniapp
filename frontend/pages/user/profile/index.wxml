@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="header">
+    <text class="title">用户个人资料</text>
+  </view>
+  <view class="content">
+    <view class="profile-area">
+      <text class="description">用户个人资料内容</text>
+    </view>
+  </view>
+</view>

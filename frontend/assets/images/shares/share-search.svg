@@ -1,0 +1,46 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="#f8f9fa"/>
+
+  <!-- 搜索框 -->
+  <rect x="50" y="80" width="300" height="50" rx="25" fill="white" stroke="#ddd" stroke-width="2"/>
+
+  <!-- 搜索图标 -->
+  <circle cx="90" cy="105" r="12" stroke="#999" stroke-width="2" fill="none"/>
+  <path d="M98 113L108 123" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 搜索文字占位 -->
+  <text x="120" y="112" font-family="sans-serif" font-size="16" fill="#ccc">搜索诗词、作者或关键词</text>
+
+  <!-- 热门搜索标签 -->
+  <g>
+    <rect x="60" y="160" width="80" height="30" rx="15" fill="#e3f2fd"/>
+    <text x="100" y="180" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1976d2">李白</text>
+  </g>
+
+  <g>
+    <rect x="160" y="160" width="80" height="30" rx="15" fill="#f3e5f5"/>
+    <text x="200" y="180" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#7b1fa2">春天</text>
+  </g>
+
+  <g>
+    <rect x="260" y="160" width="80" height="30" rx="15" fill="#e8f5e8"/>
+    <text x="300" y="180" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#388e3c">月亮</text>
+  </g>
+
+  <g>
+    <rect x="110" y="210" width="80" height="30" rx="15" fill="#fff3e0"/>
+    <text x="150" y="230" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#f57c00">思乡</text>
+  </g>
+
+  <g>
+    <rect x="210" y="210" width="80" height="30" rx="15" fill="#fce4ec"/>
+    <text x="250" y="230" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#c2185b">友情</text>
+  </g>
+
+  <!-- 标题 -->
+  <text x="200" y="40" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">搜索诗词</text>
+
+  <!-- 底部提示 -->
+  <text x="200" y="270" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#999">发现更多精彩诗词内容</text>
+</svg>

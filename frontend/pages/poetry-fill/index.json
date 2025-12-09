@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "残句补全",
+  "navigationBarBackgroundColor": "#27AE60",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f0f8f0",
+  "enablePullDownRefresh": false,
+  "disableScroll": false
+}

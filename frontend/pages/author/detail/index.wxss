@@ -1,0 +1,666 @@
+/* 作者详情页面样式 */
+
+/* 容器 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding-bottom: 120rpx;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: white;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid rgba(255,255,255,0.3);
+  border-top: 4rpx solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 作者详情容器 */
+.author-detail {
+  padding: 30rpx;
+}
+
+/* 作者头部 */
+.author-header {
+  background: white;
+  border-radius: 30rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.author-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102,126,234,0.1) 1px, transparent 1px);
+  background-size: 30rpx 30rpx;
+  animation: float 25s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-30rpx, -30rpx); }
+}
+
+.author-cover {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+  margin-bottom: 30rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.author-avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 70rpx;
+  border: 4rpx solid white;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.15);
+}
+
+.avatar-frame {
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  right: -8rpx;
+  bottom: -8rpx;
+  border: 2rpx solid #667eea;
+  border-radius: 78rpx;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.author-basic {
+  flex: 1;
+}
+
+.author-name {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  letter-spacing: 2rpx;
+}
+
+.author-dynasty {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.author-years {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.life-span {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.life-age {
+  font-size: 22rpx;
+  color: #999;
+  padding: 4rpx 12rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.author-titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.title-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+/* 统计信息 */
+.author-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-icon {
+  font-size: 32rpx;
+}
+
+.stat-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #666;
+}
+
+/* 内容区块通用样式 */
+.author-biography,
+.author-style,
+.representative-works,
+.literary-influence,
+.historical-context,
+.learning-resources {
+  background: white;
+  border-radius: 24rpx;
+  padding: 35rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 25rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.section-icon {
+  font-size: 36rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  color: white;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 生平简介 */
+.biography-text {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #555;
+  text-align: justify;
+  margin-bottom: 30rpx;
+}
+
+.life-timeline {
+  margin-top: 30rpx;
+}
+
+.timeline-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20rpx;
+  align-items: flex-start;
+  padding: 15rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  border-left: 4rpx solid #667eea;
+}
+
+.timeline-year {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #667eea;
+  min-width: 100rpx;
+  flex-shrink: 0;
+}
+
+.timeline-event {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* 创作风格 */
+.style-text {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #555;
+  text-align: justify;
+  margin-bottom: 25rpx;
+}
+
+.style-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.style-tag {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  color: #0369a1;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  border: 1rpx solid #7dd3fc;
+}
+
+/* 代表作品 */
+.works-count {
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 10rpx;
+}
+
+.works-tabs {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  padding-bottom: 15rpx;
+}
+
+.works-tab {
+  background: #f8f9fa;
+  border: none;
+  border-radius: 20rpx;
+  padding: 12rpx 24rpx;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.works-tab.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateY(-2rpx);
+}
+
+.works-tab:active {
+  transform: scale(0.95);
+}
+
+.works-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.poem-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  border: 1rpx solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.poem-item:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.poem-info {
+  flex: 1;
+  padding-right: 20rpx;
+}
+
+.poem-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.poem-preview {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+}
+
+.poem-meta {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.poem-theme {
+  font-size: 22rpx;
+  color: #667eea;
+  background: #e0f2fe;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.poem-popularity {
+  font-size: 22rpx;
+  color: #ff6b6b;
+}
+
+.poem-actions {
+  flex-shrink: 0;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  background: white;
+  border: 1rpx solid #e9ecef;
+  border-radius: 12rpx;
+  padding: 15rpx;
+  font-size: 22rpx;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.action-btn.small {
+  padding: 12rpx 18rpx;
+}
+
+.action-btn:active {
+  background: #667eea;
+  color: white;
+  transform: scale(0.95);
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+.btn-text {
+  font-size: 20rpx;
+}
+
+/* 主题分类 */
+.theme-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.theme-category {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  border: 1rpx solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.theme-category:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.theme-header {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 15rpx;
+}
+
+.theme-icon {
+  font-size: 32rpx;
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f9ff;
+  border-radius: 50%;
+}
+
+.theme-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.theme-count {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 10rpx;
+}
+
+.theme-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.preview-poem {
+  font-size: 24rpx;
+  color: #667eea;
+  background: #e0f2fe;
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 文学影响 */
+.influence-text {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #555;
+  text-align: justify;
+  margin-bottom: 30rpx;
+}
+
+.related-poets {
+  margin-top: 25rpx;
+}
+
+.related-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.related-poet {
+  font-size: 26rpx;
+  color: #667eea;
+  background: #e0f2fe;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.related-poet:active {
+  background: #667eea;
+  color: white;
+  transform: scale(0.95);
+}
+
+/* 历史背景 */
+.context-text {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #555;
+  text-align: justify;
+}
+
+/* 学习资源 */
+.resource-item {
+  margin-bottom: 25rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  border-left: 4rpx solid #667eea;
+}
+
+.resource-item:last-child {
+  margin-bottom: 0;
+}
+
+.resource-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.resource-content {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1rpx solid #eee;
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.1);
+  backdrop-filter: blur(20rpx);
+  background: rgba(255,255,255,0.95);
+}
+
+.bottom-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 15rpx 20rpx;
+  min-width: 100rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.bottom-btn:active {
+  background: #f0f0f0;
+  transform: scale(0.95);
+}
+
+.follow-btn:active {
+  background: #ffe0e0;
+}
+
+.share-btn:active {
+  background: #e0f0ff;
+}
+
+.collection-btn:active {
+  background: #f0fff0;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .container {
+    padding: 20rpx;
+    padding-bottom: 120rpx;
+  }
+
+  .author-name {
+    font-size: 42rpx;
+  }
+
+  .author-header {
+    padding: 30rpx;
+  }
+
+  .author-cover {
+    flex-direction: column;
+    text-align: center;
+    gap: 20rpx;
+  }
+
+  .works-tabs {
+    flex-wrap: wrap;
+    gap: 10rpx;
+  }
+
+  .poem-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15rpx;
+  }
+
+  .poem-actions {
+    align-self: flex-end;
+  }
+}

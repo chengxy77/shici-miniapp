@@ -1,0 +1,136 @@
+{
+  "description": "诗词学堂微信小程序项目配置文件",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": false,
+    "autoAudits": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "useIsolateContext": true,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "useCompilerPlugins": false,
+    "useCompilerModule": false,
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "useCompilerPlugins": false,
+    "ignoreUploadUnusedFiles": true,
+    "condition": {
+      "miniprogram": {
+        "default": {
+          "version": "2.10.2",
+          "userType": 1
+        }
+      }
+    },
+    "editorSetting": {
+      "tabIndent": "insertSpaces",
+      "tabSize": 2
+    },
+    "simulatorPluginLibVersion": {}
+  },
+  "requiredBackgroundModes": ["audio"],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "诗词学堂",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F7FA",
+    "enablePullDownRefresh": true,
+    "onReachBottomDistance": 50,
+    "backgroundTextStyle": "light",
+    "backgroundColorTop": "#F8F7FA",
+    "backgroundColorBottom": "#F8F7FA"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#4CAF50",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/poem/list/index",
+        "text": "诗词"
+      },
+      {
+        "pagePath": "pages/poem/detail/index",
+        "text": "诗词详情"
+      },
+      {
+        "pagePath": "pages/poem/study/index",
+        "text": "学习"
+      },
+      {
+        "pagePath": "pages/image-copy/index",
+        "text": "文案生成"
+      },
+      {
+        "pagePath": "pages/games/index",
+        "text": "游戏"
+      },
+      {
+        "pagePath": "pages/user/profile/index",
+        "text": "我的"
+      },
+      {
+        "pagePath": "pages/user/achievements/index",
+        "text": "成就"
+      },
+      {
+        "pagePath": "pages/user/favorites/index",
+        "text": "收藏"
+      },
+      {
+        "pagePath": "pages/parent/dashboard/index",
+        "text": "家长"
+      },
+      {
+        "pagePath": "pages/parent/targets/index",
+        "text": "目标"
+      },
+      {
+        "pagePath": "pages/parent/reports/index",
+        "text": "报告"
+      },
+      {
+        "pagePath": "pages/common/search/index",
+        "text": "搜索"
+      },
+      {
+        "pagePath": "pages/common/login/index",
+        "text": "登录"
+      },
+      {
+        "pagePath": "pages/common/settings/index",
+        "text": "设置"
+      }
+    ],
+    "networkTimeout": {
+      "request": 10000,
+      "downloadFile": 10000
+    },
+    "debug": true,
+    "sitemapLocation": "sitemap.json",
+    "lazyCodeLoading": "requiredComponents"
+}

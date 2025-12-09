@@ -1,0 +1,21 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="70" cy="70" r="70" fill="#fff8dc"/>
+
+  <!-- 简化的人物头像轮廓 -->
+  <circle cx="70" cy="50" r="20" fill="#daa520" stroke="#b8860b" stroke-width="1"/>
+  <path d="M70 70C90 70 105 85 105 100H35C35 85 50 70 70 70Z" fill="#daa520" stroke="#b8860b" stroke-width="1"/>
+
+  <!-- 帽子/头饰 -->
+  <ellipse cx="70" cy="35" rx="25" ry="15" fill="#8b4513" stroke="#654321" stroke-width="1"/>
+
+  <!-- 眼睛（表现睿智） -->
+  <circle cx="62" cy="50" r="2" fill="#654321"/>
+  <circle cx="78" cy="50" r="2" fill="#654321"/>
+
+  <!-- 微笑 -->
+  <path d="M60 58Q70 63 80 58" stroke="#654321" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- 文字标识 -->
+  <text x="70" y="120" font-family="serif" font-size="16" text-anchor="middle" fill="#8b4513">苏轼</text>
+</svg>

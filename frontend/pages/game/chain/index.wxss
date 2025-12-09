@@ -1,0 +1,274 @@
+/* 诗词接龙游戏样式 */
+page {
+  background: #f0f4f8;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0;
+}
+
+/* 游戏头部 */
+.game-header {
+  padding: 30rpx;
+  background: white;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+  text-align: center;
+  z-index: 10;
+}
+
+.game-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.game-subtitle {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+}
+
+/* 游戏区域 */
+.game-area {
+  flex: 1;
+  overflow: auto;
+  background: white;
+  position: relative;
+  background-image:
+    linear-gradient(#e5e5f7 1px, transparent 1px),
+    linear-gradient(90deg, #e5e5f7 1px, transparent 1px);
+  background-size: 60rpx 60rpx;  /* 减小网格背景尺寸以显示更多格子 */
+  box-shadow: inset 0 0 20rpx rgba(0,0,0,0.05);
+  -webkit-overflow-scrolling: touch; /* iOS惯性滚动 */
+}
+
+.grid-container {
+  position: relative;
+  /* 尺寸在WXML中动态设置 */
+}
+
+.grid-cell {
+  width: 56rpx;
+  height: 56rpx;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dbeaf9;
+  border: 2rpx solid #aabfd6;
+  font-weight: bold;
+  font-size: 28rpx;
+  color: #333;
+  border-radius: 6rpx;
+  transition: all 0.3s;
+  box-shadow: 2rpx 2rpx 6rpx rgba(0,0,0,0.1);
+  z-index: 1;
+}
+
+.cell-green {
+  background: #d1f2eb;
+  border-color: #a3e4d7;
+}
+
+.cell-purple {
+  background: #e8daef;
+  border-color: #d2b4de;
+}
+
+.cell-new {
+  animation: pulse 1s infinite;
+  border: 4rpx solid #8e44ad;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* 控制区域 */
+.controls {
+  width: 100%;
+  background: white;
+  padding: 30rpx;
+  border-top: 2rpx solid #ddd;
+  box-shadow: 0 -10rpx 30rpx rgba(0,0,0,0.05);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.input-group {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.poem-input {
+  flex: 1;
+  padding: 24rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  background: #f8f9fa;
+}
+
+.poem-input:focus {
+  border-color: #8e44ad;
+  background: white;
+}
+
+.button-group {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.btn-submit {
+  background: #8e44ad;
+  color: white;
+  flex: 2;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.btn-hint {
+  background: #f39c12;
+  color: white;
+  flex: 1;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.btn-center {
+  background: #3498db;
+  color: white;
+  flex: 0 0 80rpx;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  border-radius: 16rpx;
+}
+
+.history-list {
+  font-size: 24rpx;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 20rpx;
+  text-align: center;
+  padding: 10rpx 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+/* 按钮点击效果 */
+button:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* 加载状态 */
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  background: #f8f9fa;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #e9ecef;
+  border-top: 6rpx solid #8e44ad;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+}
+
+/* 错误状态 */
+.error-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: #fff5f5;
+  border-bottom: 1px solid #fed7d7;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #e53e3e;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .game-header {
+    padding: 20rpx;
+  }
+
+  .game-title {
+    font-size: 40rpx;
+  }
+
+  .game-subtitle {
+    font-size: 22rpx;
+  }
+
+  .controls {
+    padding: 20rpx;
+  }
+
+  .poem-input {
+    padding: 20rpx;
+    font-size: 28rpx;
+  }
+
+  .btn-submit,
+  .btn-hint {
+    padding: 20rpx;
+    font-size: 28rpx;
+  }
+
+  .btn-center {
+    flex: 0 0 70rpx;
+    font-size: 32rpx;
+  }
+
+  .grid-cell {
+    width: 48rpx;
+    height: 48rpx;
+    font-size: 24rpx;
+  }
+}

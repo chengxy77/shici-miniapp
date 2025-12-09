@@ -1,0 +1,80 @@
+<view class="pagination-container" wx:if="{{total > 1}}">
+  <!-- 简化模式：只显示上一页/下一页 -->
+  <view class="pagination-simple" wx:if="{{simple}}">
+    <button
+      class="pagination-btn {{current <= 1 ? 'disabled' : ''}}"
+      bindtap="onPrevTap"
+      disabled="{{current <= 1}}"
+    >
+      ‹ 上一页
+    </button>
+
+    <text class="pagination-info">{{current}}/{{total}}</text>
+
+    <button
+      class="pagination-btn {{current >= total ? 'disabled' : ''}}"
+      bindtap="onNextTap"
+      disabled="{{current >= total}}"
+    >
+      下一页 ›
+    </button>
+  </view>
+
+  <!-- 完整模式 -->
+  <view class="pagination-full" wx:else>
+    <!-- 首页按钮 -->
+    <button
+      wx:if="{{showFirstLast && current > 1}}"
+      class="pagination-btn page-first"
+      bindtap="onFirstTap"
+    >
+      首页
+    </button>
+
+    <!-- 上一页按钮 -->
+    <button
+      wx:if="{{showPrevNext}}"
+      class="pagination-btn page-prev {{current <= 1 ? 'disabled' : ''}}"
+      bindtap="onPrevTap"
+      disabled="{{current <= 1}}"
+    >
+      ‹
+    </button>
+
+    <!-- 页码按钮 -->
+    <block wx:for="{{pages}}" wx:key="item">
+      <!-- 省略号 -->
+      <text wx:if="{{item > pages[0] + 1 && item < current - showRange}}" class="pagination-ellipsis">...</text>
+      <text wx:if="{{item < pages[pages.length - 1] - 1 && item > current + showRange}}" class="pagination-ellipsis">...</text>
+
+      <!-- 页码 -->
+      <button
+        wx:if="{{(item >= pages[0] && item <= current + showRange) || (item <= pages[pages.length - 1] && item >= current - showRange)}}"
+        class="pagination-btn page-num {{item === current ? 'active' : ''}}"
+        bindtap="onPageTap"
+        data-page="{{item}}"
+      >
+        {{item}}
+      </button>
+    </block>
+
+    <!-- 下一页按钮 -->
+    <button
+      wx:if="{{showPrevNext}}"
+      class="pagination-btn page-next {{current >= total ? 'disabled' : ''}}"
+      bindtap="onNextTap"
+      disabled="{{current >= total}}"
+    >
+      ›
+    </button>
+
+    <!-- 末页按钮 -->
+    <button
+      wx:if="{{showFirstLast && current < total}}"
+      class="pagination-btn page-last"
+      bindtap="onLastTap"
+    >
+      末页
+    </button>
+  </view>
+</view>

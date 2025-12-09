@@ -1,0 +1,569 @@
+/* 诗韵坠游戏样式 - 独立模块 */
+page {
+  background: linear-gradient(135deg, #87CEEB 0%, #ADD8E6 50%, #B0E0E6 100%);
+  font-family: 'STZhongsong', '华文中宋', 'Source Han Serif SC', serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 游戏状态界面 */
+.game-header {
+  background: linear-gradient(135deg, #4682B4 0%, #1E90FF 50%, #4169E1 100%);
+  color: white;
+  padding: 30rpx 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(70, 130, 180, 0.3);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25rpx;
+}
+
+.title-text {
+  font-size: 48rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+.level-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+/* 游戏统计 */
+.stats-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20rpx 10rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-label {
+  font-size: 22rpx;
+  opacity: 0.9;
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFD700;
+}
+
+/* 游戏主区域 */
+.game-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 开始界面 */
+.start-screen {
+  height: 100vh;
+  padding: 60rpx 40rpx;
+  box-sizing: border-box;
+}
+
+/* 滚动条样式 */
+.start-screen::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.start-screen::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3rpx;
+}
+
+.start-screen::-webkit-scrollbar-thumb {
+  background: #4682B4;
+  border-radius: 3rpx;
+}
+
+.start-screen::-webkit-scrollbar-thumb:hover {
+  background: #1E90FF;
+}
+
+.start-content {
+  width: 100%;
+  max-width: 700rpx;
+  padding-bottom: 40rpx;
+  box-sizing: border-box;
+}
+
+.start-title {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #4682B4;
+  text-align: center;
+  margin-bottom: 30rpx;
+  letter-spacing: 6rpx;
+}
+
+.start-desc {
+  font-size: 30rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 60rpx;
+  line-height: 1.6;
+}
+
+/* 游戏说明 */
+.game-instructions {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.instruction-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.instruction-item {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+}
+
+.instruction-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 历史统计 */
+.history-stats {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.history-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.history-grid {
+  display: flex;
+  justify-content: space-around;
+  gap: 20rpx;
+}
+
+.history-item {
+  text-align: center;
+  flex: 1;
+}
+
+.history-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4682B4;
+  margin-bottom: 8rpx;
+}
+
+.history-label {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #4682B4 0%, #1E90FF 100%);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 30rpx 80rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(70, 130, 180, 0.3);
+  letter-spacing: 2rpx;
+  display: block;
+  margin: 40rpx auto 0;
+}
+
+.start-btn::after {
+  border: none;
+}
+
+/* 游戏界面 */
+.play-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 40rpx;
+}
+
+.target-info {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.poem-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.poem-author {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+.target-char {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.target-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #4682B4;
+}
+
+.game-canvas {
+  background: white;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+  border: 3rpx solid #4682B4;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.control-btn {
+  background: white;
+  border: 2rpx solid #4682B4;
+  border-radius: 15rpx;
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 16rpx rgba(70, 130, 180, 0.2);
+}
+
+.pause-btn {
+  border-color: #FF6347;
+  color: #FF6347;
+}
+
+.sound-btn {
+  border-color: #32CD32;
+  color: #32CD32;
+}
+
+.control-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+.btn-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* 暂停界面 */
+.pause-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.pause-content {
+  background: white;
+  border-radius: 30rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 500rpx;
+}
+
+.pause-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.pause-desc {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+}
+
+.pause-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 50rpx;
+}
+
+.pause-stat {
+  text-align: center;
+}
+
+.pause-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.pause-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #4682B4;
+}
+
+.pause-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.resume-btn, .restart-btn, .quit-btn {
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  color: white;
+}
+
+.resume-btn {
+  background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #FF8C00 0%, #FF6347 100%);
+}
+
+.quit-btn {
+  background: linear-gradient(135deg, #DC143C 0%, #B22222 100%);
+}
+
+/* 游戏结束界面 */
+.gameover-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.gameover-content {
+  background: white;
+  border-radius: 30rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 500rpx;
+}
+
+.gameover-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #DC143C;
+  margin-bottom: 30rpx;
+}
+
+.final-stats {
+  margin-bottom: 40rpx;
+}
+
+.final-score {
+  margin-bottom: 30rpx;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.score-value {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: #4682B4;
+}
+
+.star-rating {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.star {
+  font-size: 48rpx;
+  color: #ddd;
+  transition: all 0.3s ease;
+}
+
+.star.active {
+  color: #FFD700;
+  animation: starPop 0.4s ease;
+}
+
+@keyframes starPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40rpx;
+}
+
+.stat-cell {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4682B4;
+  margin-bottom: 8rpx;
+}
+
+.stat-text {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.new-record {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: white;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  animation: recordShine 1s ease;
+}
+
+@keyframes recordShine {
+  0% { transform: scale(0.9); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.record-icon {
+  font-size: 32rpx;
+}
+
+.record-text {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.gameover-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.playagain-btn, .share-btn, .back-btn {
+  padding: 20rpx 40rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  color: white;
+}
+
+.playagain-btn {
+  background: linear-gradient(135deg, #4682B4 0%, #1E90FF 100%);
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);
+}
+
+.back-btn {
+  background: linear-gradient(135deg, #808080 0%, #696969 100%);
+}
+
+/* 提示信息 */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20rpx 40rpx;
+  border-radius: 25rpx;
+  font-size: 28rpx;
+  z-index: 9999;
+  animation: fadeInOut 2s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+}
+
+/* 屏幕摇晃动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5rpx); }
+  20%, 40%, 60%, 80% { transform: translateX(5rpx); }
+}
+
+.shake {
+  animation: shake 0.5s;
+}

@@ -1,0 +1,456 @@
+/* 中国古典风首页样式 */
+.page-container {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(205, 170, 125, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(166, 139, 91, 0.08) 0%, transparent 50%),
+    linear-gradient(135deg, #8d6e63 0%, #6d4c41 50%, #5d4037 100%);
+  padding-bottom: 140rpx;
+  position: relative;
+}
+
+.page-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 30rpx, rgba(212, 175, 55, 0.03) 30rpx, rgba(212, 175, 55, 0.03) 31rpx),
+    repeating-linear-gradient(0deg, transparent, transparent 30rpx, rgba(212, 175, 55, 0.02) 30rpx, rgba(212, 175, 55, 0.02) 31rpx);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 古典Banner样式 - 仿古卷轴 */
+.banner {
+  position: relative;
+  height: 560rpx;
+  overflow: hidden;
+  border-radius: 0 0 30rpx 30rpx;
+  box-shadow:
+    0 12rpx 40rpx rgba(93, 64, 55, 0.3),
+    0 6rpx 20rpx rgba(139, 90, 43, 0.2);
+  border: 4rpx solid #d4c5b0;
+  border-top: 8rpx solid #d4af37;
+  border-bottom: 8rpx solid #8b6914;
+  background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 50%, #5d4037 100%);
+}
+
+.banner-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+}
+
+.banner-bg-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 50%, #5d4037 100%);
+  opacity: 1;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #d4af37, #f4e4c1, #d4af37);
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #8b6914, #b8860b, #8b6914);
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  animation: floatShimmer 15s ease-in-out infinite;
+}
+
+@keyframes floatShimmer {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(-20rpx, -10rpx) rotate(1deg); }
+  66% { transform: translate(20rpx, -5rpx) rotate(-1deg); }
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.banner-title {
+  font-size: 64rpx;
+  font-weight: bold;
+  margin-bottom: 28rpx;
+  color: #fff;
+  text-shadow:
+    0 4rpx 12rpx rgba(0, 0, 0, 0.4),
+    0 8rpx 20rpx rgba(139, 90, 43, 0.3);
+  letter-spacing: 6rpx;
+  font-family: 'KaiTi', '楷体', 'STKaiti', serif;
+  animation: titleFadeIn 1s ease-out;
+  position: relative;
+}
+
+.banner-title::before,
+.banner-title::after {
+  content: '❈';
+  position: absolute;
+  color: #d4af37;
+  font-size: 40rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.banner-title::before {
+  left: -80rpx;
+}
+
+.banner-title::after {
+  right: -80rpx;
+}
+
+.banner-subtitle {
+  font-size: 36rpx;
+  color: #f5eadc;
+  opacity: 0.9;
+  animation: subtitleFadeIn 1.2s ease-out;
+  line-height: 1.6;
+  font-family: 'KaiTi', '楷体', serif;
+  letter-spacing: 2rpx;
+}
+
+@keyframes titleFadeIn {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes subtitleFadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 0.95; transform: translateY(0); }
+}
+
+/* 区块样式 */
+.section {
+  margin: 60rpx 20rpx 40rpx;
+  animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(50rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10rpx;
+  width: 80rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: white;
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255,255,255,0.3);
+  transition: all 0.3s ease;
+}
+
+.section-more:active {
+  background: rgba(255,255,255,0.3);
+  transform: scale(0.95);
+}
+
+/* 每日推荐样式 */
+.daily-recommend {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20rpx);
+  border-radius: 30rpx;
+  padding: 50rpx;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid rgba(255,255,255,0.2);
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.15);
+}
+
+.daily-recommend::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  animation: rotateShimmer 30s linear infinite;
+}
+
+@keyframes rotateShimmer {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.poem-content {
+  position: relative;
+  z-index: 2;
+}
+
+.poem-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.poem-author {
+  display: block;
+  font-size: 26rpx;
+  opacity: 0.8;
+  margin-bottom: 20rpx;
+}
+
+.poem-excerpt {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.8;
+  opacity: 0.9;
+  margin-bottom: 30rpx;
+}
+
+.poem-actions {
+  text-align: center;
+}
+
+.poem-actions .btn-outline {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* 网格菜单样式 */
+.grid-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.grid-item {
+  width: 45%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 20rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.grid-item:active {
+  transform: scale(0.95);
+}
+
+.grid-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  font-size: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(139, 195, 74, 0.1) 100%);
+}
+
+.poem-icon {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(139, 195, 74, 0.2) 100%);
+}
+
+.game-icon {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.2) 0%, rgba(255, 193, 7, 0.2) 100%);
+}
+
+.history-icon {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.2) 0%, rgba(3, 169, 244, 0.2) 100%);
+}
+
+.favorite-icon {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.2) 0%, rgba(255, 87, 34, 0.2) 100%);
+}
+
+.grid-text {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 统计样式 */
+.stats-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.stats-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stats-number {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-bottom: 10rpx;
+}
+
+.stats-label {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* 诗词列表样式 */
+.poem-list {
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.poem-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.poem-item:last-child {
+  border-bottom: none;
+}
+
+.poem-item:active {
+  background-color: #f8f8f8;
+}
+
+.poem-info {
+  flex: 1;
+}
+
+.poem-info .poem-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.poem-meta {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+
+.poem-stats {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.poem-favorite {
+  margin-left: 20rpx;
+}
+
+.favorite-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 375px) {
+  .banner {
+    height: 350rpx;
+  }
+
+  .banner-title {
+    font-size: 42rpx;
+  }
+
+  .grid-item {
+    width: 48%;
+    padding: 30rpx 15rpx;
+  }
+
+  .grid-icon {
+    width: 60rpx;
+    height: 60rpx;
+    font-size: 45rpx;
+  }
+
+  .stats-container {
+    padding: 30rpx 15rpx;
+  }
+
+  .stats-number {
+    font-size: 36rpx;
+  }
+}

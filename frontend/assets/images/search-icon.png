@@ -1,0 +1,5 @@
+<!-- 搜索图标占位符 - 这是一个文本占位符，实际项目中应该使用真实的PNG图标文件 -->
+<!-- 由于无法创建真实的图片文件，这里用一个简单的SVG图标替代 -->
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <path d="M21 21L15 15M17 10C17 13.3137 14.3137 16 11 16C7.68629 16 4 12.3137 4 9C4 5.68629 5.68629 4 9 4C12.3137 4 16 7.68629 16 11C16 14.3137 13.3137 17 10 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

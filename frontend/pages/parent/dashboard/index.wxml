@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="header">
+    <text class="title">家长控制台</text>
+  </view>
+  <view class="content">
+    <view class="dashboard-area">
+      <text class="description">家长控制台内容</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,160 @@
+<!--components/image-uploader/index.wxml-->
+<view class="image-uploader {{disabled ? 'disabled' : ''}}"
+      bindtap="chooseImage"
+      bindlongpress="onLongPress">
+
+  <!-- 空白状态 -->
+  <view class="upload-empty {{isDragging ? 'dragging' : ''}}" wx:if="{{status === 'idle'}}">
+    <!-- 上传图标 -->
+    <view class="upload-icon">
+      <image src="/assets/icons/upload.png" mode="aspectFit" class="icon-img"></image>
+    </view>
+
+    <!-- 上传文字 -->
+    <view class="upload-text">
+      <text class="upload-title">点击上传图片</text>
+      <text class="upload-subtitle">或拖拽图片到此处</text>
+    </view>
+
+    <!-- 格式提示 -->
+    <view class="upload-tips">
+      <text class="tip-text">支持 {{acceptTypes.join('、')}} 格式</text>
+      <text class="tip-text">最大 {{formatFileSize(maxSize)}}</text>
+    </view>
+  </view>
+
+  <!-- 选中状态 -->
+  <view class="upload-selected" wx:if="{{status === 'selected'}}">
+    <!-- 图片预览 -->
+    <view class="preview-container">
+      <image src="{{imageLocalPath}}"
+             mode="aspectFill"
+             class="preview-image"
+             bindtap="previewImage"
+             catchtap="stopPropagation">
+      </image>
+
+      <!-- 文件信息覆盖层 -->
+      <view class="preview-overlay" catchtap="stopPropagation">
+        <view class="file-info">
+          <text class="file-name">{{fileName}}</text>
+          <text class="file-size">{{fileSizeFormatted}}</text>
+          <text class="file-type">{{fileType}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="preview-actions" catchtap="stopPropagation">
+      <button class="action-btn reselect-btn" bindtap="reselect" size="mini">
+        <text class="btn-icon">🔄</text>
+        <text>重新选择</text>
+      </button>
+      <button class="action-btn remove-btn" bindtap="removeImage" size="mini">
+        <text class="btn-icon">🗑️</text>
+        <text>删除</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 上传中状态 -->
+  <view class="upload-progress" wx:if="{{status === 'uploading'}}">
+    <!-- 进度环 -->
+    <view class="progress-circle">
+      <view class="progress-circle-bg"></view>
+      <view class="progress-circle-progress" style="transform: rotate({{progress * 3.6}}deg)"></view>
+      <view class="progress-center">
+        <text class="progress-text">{{progress}}%</text>
+      </view>
+    </view>
+
+    <!-- 上传文字 -->
+    <view class="progress-text-container">
+      <text class="progress-title">正在上传图片...</text>
+      <text class="progress-subtitle">请稍候</text>
+    </view>
+  </view>
+
+  <!-- 成功状态 -->
+  <view class="upload-success" wx:if="{{status === 'success'}}">
+    <!-- 成功图标 -->
+    <view class="success-icon">
+      <text class="success-emoji">✅</text>
+    </view>
+
+    <!-- 图片缩略图 -->
+    <view class="success-preview" bindtap="previewImage">
+      <image src="{{imageLocalPath}}"
+             mode="aspectFill"
+             class="success-image">
+      </image>
+    </view>
+
+    <!-- 成功文字 -->
+    <view class="success-text">
+      <text class="success-title">上传成功</text>
+      <text class="success-subtitle">{{fileName}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="success-actions">
+      <button class="action-btn primary-btn" bindtap="saveImage" size="mini">
+        <text class="btn-icon">💾</text>
+        <text>保存图片</text>
+      </button>
+      <button class="action-btn secondary-btn" bindtap="reselect" size="mini">
+        <text class="btn-icon">🔄</text>
+        <text>重新选择</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="upload-error" wx:if="{{status === 'error'}}">
+    <!-- 错误图标 -->
+    <view class="error-icon">
+      <text class="error-emoji">❌</text>
+    </view>
+
+    <!-- 错误信息 -->
+    <view class="error-message">
+      <text class="error-title">上传失败</text>
+      <text class="error-text">{{errorMessage}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="error-actions">
+      <button class="action-btn retry-btn" bindtap="reselect" size="mini">
+        <text class="btn-icon">🔄</text>
+        <text>重新选择</text>
+      </button>
+      <button class="action-btn clear-btn" bindtap="removeImage" size="mini">
+        <text class="btn-icon">🗑️</text>
+        <text>清除</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 禁用状态 -->
+  <view class="upload-disabled" wx:if="{{disabled && !imageLocalPath}}">
+    <!-- 禁用图标 -->
+    <view class="disabled-icon">
+      <text class="disabled-emoji">🚫</text>
+    </view>
+
+    <!-- 禁用文字 -->
+    <view class="disabled-text">
+      <text class="disabled-title">功能暂时不可用</text>
+      <text class="disabled-subtitle">请稍后重试</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 状态说明 -->
+<view class="uploader-tips" wx:if="{{!disabled && showPreview}}">
+  <text class="tip-item" wx:if="{{status === 'idle'}}">支持相册选择和拍照</text>
+  <text class="tip-item" wx:if="{{status === 'selected'}}">长按图片可预览或保存</text>
+  <text class="tip-item" wx:if="{{status === 'uploading'}}">请保持网络连接</text>
+  <text class="tip-item" wx:if="{{status === 'success'}}>图片已准备就绪</text>
+</view>

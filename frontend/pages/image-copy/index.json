@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "图片文案生成器",
+  "navigationBarBackgroundColor": "#667eea",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F7FA",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "usingComponents": {},
+  "backgroundColorTop": "#667eea",
+  "backgroundColorBottom": "#F5F7FA"
+}

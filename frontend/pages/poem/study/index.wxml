@@ -1,0 +1,93 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else>
+    <!-- 学习模式切换 -->
+    <view class="mode-switcher">
+      <view
+        class="mode-item {{studyMode === 'reading' ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="reading"
+      >
+        朗读
+      </view>
+      <view
+        class="mode-item {{studyMode === 'reciting' ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="reciting"
+      >
+        背诵
+      </view>
+      <view
+        class="mode-item {{studyMode === 'testing' ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="testing"
+      >
+        测试
+      </view>
+    </view>
+
+    <!-- 朗读模式 -->
+    <view wx:if="{{studyMode === 'reading'}}" class="study-content">
+      <view class="poem-header">
+        <view class="poem-title">{{poem.title}}</view>
+        <view class="poem-author">{{poem.author}} · {{poem.dynasty}}</view>
+      </view>
+
+      <view class="poem-content">
+        <text class="poem-text">{{poem.content}}</text>
+      </view>
+
+      <view class="poem-explanation">
+        <view class="section-title">译文</view>
+        <text class="translation-text">{{poem.translation}}</text>
+      </view>
+
+      <view class="poem-explanation">
+        <view class="section-title">赏析</view>
+        <text class="appreciation-text">{{poem.appreciation}}</text>
+      </view>
+
+      <button class="action-btn" bindtap="startRecite">开始背诵</button>
+    </view>
+
+    <!-- 背诵模式 -->
+    <view wx:if="{{studyMode === 'reciting'}}" class="study-content">
+      <view class="recite-header">
+        <view class="poem-title">{{poem.title}}</view>
+        <text class="tip">请尝试背诵这首诗词</text>
+      </view>
+
+      <view class="hidden-content">
+        <text>内容已隐藏，请背诵</text>
+      </view>
+
+      <view class="recite-actions">
+        <button class="secondary-btn" bindtap="switchMode" data-mode="reading">查看原文</button>
+        <button class="primary-btn" bindtap="startTest">开始测试</button>
+      </view>
+    </view>
+
+    <!-- 测试模式 -->
+    <view wx:if="{{studyMode === 'testing'}}" class="study-content">
+      <view class="test-header">
+        <view class="poem-title">{{poem.title}} - 默写测试</view>
+      </view>
+
+      <view class="test-area">
+        <textarea
+          class="test-input"
+          placeholder="请在这里默写诗词..."
+          value=""
+        ></textarea>
+      </view>
+
+      <view class="test-actions">
+        <button class="secondary-btn" bindtap="switchMode" data-mode="reading">返回学习</button>
+        <button class="primary-btn" bindtap="completeStudy">完成学习</button>
+      </view>
+    </view>
+  </view>
+</view>

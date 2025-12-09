@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "诗词学堂",
+  "backgroundColor": "#f8f9fa",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "pagination": "/components/pagination/index"
+  }
+}

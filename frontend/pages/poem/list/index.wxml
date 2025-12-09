@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索诗词..."
+      bindinput="onSearch"
+      value="{{keyword}}"
+    />
+  </view>
+
+  <!-- 搜索状态信息 -->
+  <view wx:if="{{keyword}}" class="search-status">
+    <text>搜索"{{keyword}}"，共找到{{pagination.total || poems.length}}首诗词</text>
+    <text class="clear-search" bindtap="onClearSearch">清除搜索</text>
+  </view>
+
+  <!-- 列表状态信息栏 -->
+  <view wx:if="{{poems.length > 0}}" class="list-status-bar">
+    <text class="result-count">共{{pagination.total || poems.length}}首诗词</text>
+    <text class="page-info" wx:if="{{pagination.total_pages > 1}}">第{{pagination.current_page}}页，共{{pagination.total_pages}}页</text>
+  </view>
+
+  <!-- 翻页组件 - 移到列表上方 -->
+  <pagination
+    wx:if="{{poems.length > 0 && pagination.total_pages > 1}}"
+    current="{{pagination.current_page}}"
+    total="{{pagination.total_pages}}"
+    simple="{{true}}"
+    bind:change="onPageChange"
+  />
+
+  <view class="poem-list">
+    <block wx:for="{{poems}}" wx:key="id">
+      <view class="poem-item" bindtap="onPoemTap" data-id="{{item.id}}">
+        <view class="poem-title">{{item.title}}</view>
+        <view class="poem-author">{{item.author_name || item.author}} · {{item.dynasty_name || item.dynasty}}</view>
+        <view class="poem-content">{{item.content}}</view>
+        <view class="poem-meta">
+          <text wx:if="{{item.views_count}}">👁 {{item.views_count}}</text>
+          <text wx:if="{{item.likes_count}}">❤️ {{item.likes_count}}</text>
+          <text wx:if="{{item.tags}}" class="poem-tags">🏷️ {{item.tags}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && poems.length === 0}}" class="empty-state">
+    <text>{{keyword ? '未找到相关诗词' : '暂无诗词数据'}}</text>
+    <button wx:if="{{keyword}}" class="retry-btn" bindtap="onClearSearch">查看全部诗词</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

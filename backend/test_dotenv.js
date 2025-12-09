@@ -1,0 +1,1 @@
+config() { path: __dirname }

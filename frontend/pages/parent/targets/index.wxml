@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="header">
+    <text class="title">学习目标</text>
+  </view>
+  <view class="content">
+    <view class="targets-area">
+      <text class="description">学习目标内容</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,83 @@
+<!--pages/image-copy/index-simple.wxml - 简化版测试页面-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="title">图片文案生成器</view>
+    <view class="subtitle">简化版测试页面</view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="upload-section" wx:if="{{currentStep === 0}}">
+    <view class="upload-area" bindtap="chooseImage">
+      <view class="upload-icon">
+        <text class="iconfont">📷</text>
+      </view>
+      <view class="upload-text">点击上传图片</view>
+    </view>
+
+    <!-- 文件信息 -->
+    <view class="upload-tip" wx:if="{{imageLocalPath}}">
+      <text>已选择图片</text>
+      <text>{{fileSizeFormatted}}</text>
+    </view>
+  </view>
+
+  <!-- 处理中状态 -->
+  <view class="processing-section" wx:if="{{currentStep === 1}}">
+    <view class="processing-text">AI正在处理...</view>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-section" wx:if="{{currentStep === 2}}">
+    <view class="result-card">
+      <view class="card-title">AI识别结果</view>
+
+      <view class="ai-description">
+        <text class="description-text">{{aiDescription.content}}</text>
+        <text class="description-text">{{aiDescription.mood}} · {{aiDescription.scene}}</text>
+      </view>
+    </view>
+
+    <!-- 诗词匹配 -->
+    <view class="poems-list">
+      <view class="poem-item" wx:for="{{matchedPoems}}" wx:key="id">
+        <view class="poem-header">
+          <text class="poem-title">{{item.title}}</text>
+          <text class="poem-author">{{item.author}} · {{item.dynasty}}</text>
+          <text class="poem-similarity">{{item.similarityFormatted}}</text>
+        </view>
+        <view class="poem-content">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 生成文案 -->
+    <view class="generated-copy" wx:if="{{generatedCopy}}">
+      <view class="copy-content">
+        <text class="copy-text">{{generatedCopy}}</text>
+      </view>
+
+      <view class="action-buttons">
+        <button class="action-btn primary" bindtap="copyToClipboard">
+          <text class="btn-icon">📋</text>
+          <text>复制文案</text>
+        </button>
+        <button class="action-btn secondary" bindtap="reselectImage">
+          <text class="btn-icon">🔄</text>
+          <text>重新选择</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-message" wx:if="{{errorMessage}}">
+    <text>{{errorMessage}}</text>
+  </view>
+
+  <!-- 重新选择按钮 -->
+  <view class="reselect-btn" wx:if="{{imageLocalPath && currentStep === 3}}">
+    <button size="mini" bindtap="reselectImage">重新选择</button>
+  </view>
+</view>

@@ -1,0 +1,97 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-input-wrapper">
+      <input
+        class="search-input"
+        placeholder="搜索诗词、作者、内容或标签..."
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        focus="{{true}}"
+        confirm-type="search"
+      />
+      <button wx:if="{{keyword}}" class="clear-btn" bindtap="onClearSearch">✕</button>
+    </view>
+
+    <!-- 搜索建议 -->
+    <view wx:if="{{!keyword && !hasSearched}}" class="search-suggestions">
+      <view class="suggestions-title">热门搜索</view>
+      <view class="suggestion-tags">
+        <text class="tag" wx:for="{{hotKeywords}}" wx:key="*this" bindtap="onSuggestionTap" data-keyword="{{item}}">{{item}}</text>
+      </view>
+
+      <view class="suggestions-title tag-title">诗词标签</view>
+      <view class="suggestion-tags tag-suggestions">
+        <text class="tag tag-blue" wx:for="{{hotTags}}" wx:key="*this" bindtap="onSuggestionTap" data-keyword="{{item}}">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索历史 -->
+  <view wx:if="{{!keyword && !hasSearched && searchHistory.length > 0}}" class="search-history">
+    <view class="history-header">
+      <text>搜索历史</text>
+      <text class="clear-history" bindtap="onClearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <text class="history-item" wx:for="{{searchHistory}}" wx:key="*this" bindtap="onHistoryTap" data-keyword="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{hasSearched}}" class="search-results">
+    <!-- 搜索状态信息 -->
+    <view class="search-info">
+      <text wx:if="{{!loading}}">
+        搜索"{{currentKeyword}}"，找到{{pagination.total || poems.length}}首诗词
+      </text>
+      <text wx:else>正在搜索...</text>
+    </view>
+
+    <!-- 列表状态信息栏 -->
+    <view wx:if="{{poems.length > 0}}" class="list-status-bar">
+      <text class="result-count">找到{{pagination.total || poems.length}}首相关诗词</text>
+      <text class="page-info" wx:if="{{pagination.total_pages > 1}}">第{{pagination.current_page}}页，共{{pagination.total_pages}}页</text>
+    </view>
+
+    <!-- 翻页组件 - 移到列表上方 -->
+    <pagination
+      wx:if="{{poems.length > 0 && pagination.total_pages > 1}}"
+      current="{{pagination.current_page}}"
+      total="{{pagination.total_pages}}"
+      simple="{{true}}"
+      bind:change="onPageChange"
+    />
+
+    <!-- 搜索结果列表 -->
+    <view class="poem-list" wx:if="{{poems.length > 0}}">
+      <block wx:for="{{poems}}" wx:key="id">
+        <view class="poem-item" bindtap="onPoemTap" data-id="{{item.id}}">
+          <view class="poem-header">
+            <view class="poem-title">{{item.title}}</view>
+            <view class="poem-author">{{item.author_name}} · {{item.dynasty_name}}</view>
+          </view>
+          <view class="poem-content">{{item.content}}</view>
+          <view class="poem-meta">
+            <text wx:if="{{item.views_count}}">👁 {{item.views_count}}</text>
+            <text wx:if="{{item.likes_count}}">❤️ {{item.likes_count}}</text>
+            <text wx:if="{{item.tags}}" class="poem-tags">🏷️ {{item.tags}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && poems.length === 0}}" class="empty-state">
+      <text>未找到相关诗词</text>
+      <text class="empty-tip">试试其他关键词或查看热门诗词</text>
+      <button class="view-popular-btn" bindtap="onViewPopular">查看热门诗词</button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>搜索中...</text>
+  </view>
+</view>

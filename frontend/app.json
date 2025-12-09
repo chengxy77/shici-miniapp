@@ -1,0 +1,74 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/poem/list/index",
+    "pages/poem/detail/index",
+    "pages/poem/study/index",
+    "pages/image-copy/index",
+    "pages/image-copy/index-clean",
+    "pages/image-copy/index-simple",
+    "pages/games/index",
+    "pages/poetry-link/index",
+    "pages/poetry-link/history",
+    "pages/poetry-battle/index",
+    "pages/poetry-fill/index",
+    "pages/poetry-drop/index",
+    "pages/game/chain/index",
+    "pages/game/match/index",
+    "pages/game/fill/index",
+    "pages/game/drop/index",
+    "pages/user/profile/index",
+    "pages/user/achievements/index",
+    "pages/user/favorites/index",
+    "pages/parent/dashboard/index",
+    "pages/parent/targets/index",
+    "pages/parent/reports/index",
+    "pages/common/search/index",
+    "pages/common/login/index",
+    "pages/common/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "诗词学堂",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8f9fa",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/poem/list/index",
+        "text": "诗词"
+      },
+      {
+        "pagePath": "pages/games/index",
+        "text": "游戏"
+      },
+      {
+        "pagePath": "pages/user/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true,
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

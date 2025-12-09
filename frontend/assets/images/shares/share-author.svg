@@ -1,0 +1,32 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <defs>
+    <linearGradient id="authorBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#authorBg)"/>
+
+  <!-- 作者卡片 -->
+  <rect x="50" y="40" width="300" height="220" rx="15" fill="rgba(255,255,255,0.95)"/>
+
+  <!-- 作者头像占位 -->
+  <circle cx="200" cy="110" r="35" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+  <text x="200" y="120" font-family="serif" font-size="16" text-anchor="middle" fill="#999">头像</text>
+
+  <!-- 作者名称 -->
+  <text x="200" y="165" font-family="serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#333">诗人介绍</text>
+
+  <!-- 朝代信息 -->
+  <text x="200" y="190" font-family="serif" font-size="16" text-anchor="middle" fill="#666">朝代 · 诗人</text>
+
+  <!-- 简介 -->
+  <text x="200" y="220" font-family="serif" font-size="14" text-anchor="middle" fill="#888">了解古代诗人的生平与作品</text>
+
+  <!-- 装饰元素 -->
+  <circle cx="70" cy="70" r="3" fill="#667eea" opacity="0.3"/>
+  <circle cx="330" cy="70" r="3" fill="#764ba2" opacity="0.3"/>
+  <circle cx="70" cy="230" r="3" fill="#667eea" opacity="0.3"/>
+  <circle cx="330" cy="230" r="3" fill="#764ba2" opacity="0.3"/>
+</svg>

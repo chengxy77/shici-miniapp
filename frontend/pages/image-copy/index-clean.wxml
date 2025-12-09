@@ -1,0 +1,97 @@
+<!--pages/image-copy/index-clean.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="title">图片文案生成器</view>
+    <view class="subtitle">用AI读懂图片，用诗词表达心情</view>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+
+    <!-- 第一步：选择图片 -->
+    <view class="step-section" wx:if="{{currentStep === 0}}">
+      <view class="step-title">步骤1：选择图片</view>
+
+      <!-- 上传区域 -->
+      <view class="upload-area" bindtap="chooseImage" hover-class="upload-hover">
+        <!-- 上传图标 -->
+        <view class="upload-icon" wx:if="{{!imageLocalPath}}">
+          <text class="iconfont icon-camera">📷</text>
+        </view>
+
+        <!-- 已选择的图片 -->
+        <view class="preview-image" wx:if="{{imageLocalPath}}">
+          <image src="{{imageLocalPath}}" mode="aspectFit" class="preview-img"></image>
+          <view class="image-info">
+            <text class="image-size">{{fileSizeFormatted}}</text>
+            <text class="file-type">{{fileType.toUpperCase()}}</text>
+          </view>
+        </view>
+
+        <!-- 上传提示 -->
+        <view class="upload-text" wx:if="{{!imageLocalPath}}">
+          <text>点击选择图片</text>
+        </view>
+        <view class="upload-tip" wx:if="{{!imageLocalPath}}">
+          <text>支持 {{uploadConfig.supportedFormatsStr}} 格式，最大{{uploadConfig.maxFileSizeMB}}MB</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第二步：AI分析中 -->
+    <view class="step-section" wx:if="{{currentStep === 2}}">
+      <view class="step-title">步骤2：AI分析中...</view>
+
+      <!-- 加载状态 -->
+      <view class="processing-area">
+        <view class="loading-spinner"></view>
+        <text class="processing-text">正在分析图片内容...</text>
+      </view>
+
+      <!-- AI分析结果 -->
+      <view class="ai-result" wx:if="{{aiDescription}}">
+        <view class="result-title">AI分析结果：</view>
+        <view class="result-content">
+          <text class="description">{{aiDescription.content}}</text>
+          <view class="tags">
+            <text class="tag">氛围：{{aiDescription.mood}}</text>
+            <text class="tag">光线：{{aiDescription.lighting}}</text>
+            <text class="tag">色彩：{{aiDescription.colors}}</text>
+            <text class="tag">场景：{{aiDescription.scene}}</text>
+          </view>
+        </view>
+
+        <!-- 生成文案按钮 -->
+        <button class="generate-btn" bindtap="generateCopy">生成诗词文案</button>
+      </view>
+    </view>
+
+    <!-- 第三步：生成文案 -->
+    <view class="step-section" wx:if="{{currentStep === 3}}">
+      <view class="step-title">步骤3：生成完成</view>
+
+      <!-- 文案展示 -->
+      <view class="copy-result">
+        <view class="copy-title">生成的文案：</view>
+        <view class="copy-content">
+          <text>{{generatedCopy}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="copy-btn" bindtap="copyToClipboard">复制文案</button>
+          <button class="restart-btn" bindtap="reselectImage">重新开始</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 错误状态 -->
+    <view class="error-section" wx:if="{{uploadStatus === 'error'}}">
+      <view class="error-icon">⚠️</view>
+      <view class="error-message">{{errorMessage}}</view>
+      <button class="retry-btn" bindtap="reselectImage">重新选择图片</button>
+    </view>
+
+  </view>
+</view>

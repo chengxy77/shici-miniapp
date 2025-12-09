@@ -1,0 +1,30 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <defs>
+    <linearGradient id="poemBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5f7fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c3cfe2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#poemBg)"/>
+
+  <!-- 诗词卡片 -->
+  <rect x="50" y="50" width="300" height="200" rx="15" fill="white" stroke="#ddd" stroke-width="1"/>
+
+  <!-- 诗词标题 -->
+  <text x="200" y="90" font-family="serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">静夜思</text>
+
+  <!-- 作者信息 -->
+  <text x="200" y="115" font-family="serif" font-size="16" text-anchor="middle" fill="#666">唐 · 李白</text>
+
+  <!-- 诗词内容 -->
+  <text x="200" y="150" font-family="serif" font-size="18" text-anchor="middle" fill="#555">床前明月光，疑是地上霜</text>
+  <text x="200" y="175" font-family="serif" font-size="18" text-anchor="middle" fill="#555">举头望明月，低头思故乡</text>
+
+  <!-- 装饰线条 -->
+  <line x1="80" y1="130" x2="320" y2="130" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="80" y1="190" x2="320" y2="190" stroke="#e0e0e0" stroke-width="1"/>
+
+  <!-- 底部标识 -->
+  <text x="200" y="230" font-family="serif" font-size="12" text-anchor="middle" fill="#999">诗词学堂 - 品味古典诗词之美</text>
+</svg>

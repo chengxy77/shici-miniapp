@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="game-header">
+    <text class="game-title">诗韵坠</text>
+    <text class="game-subtitle">引导诗句方块下落堆叠，拦截并消除下落的诗句</text>
+  </view>
+
+  <!-- 游戏统计 -->
+  <view class="game-stats">
+    <view class="stat-item">
+      <text class="stat-number">{{score}}</text>
+      <text class="stat-label">得分</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{level}}</text>
+      <text class="stat-label">等级</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{combo}}</text>
+      <text class="stat-label">连击</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载诗词数据...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{loadError}}" class="error-container">
+    <text class="error-text">{{loadError}}</text>
+  </view>
+
+  <!-- 游戏区域 -->
+  <view wx:else class="game-area">
+    <view wx:if="{{!gameStarted}}" class="start-section">
+      <text class="welcome-text">欢迎来到诗韵坠！</text>
+      <text class="game-desc">消除下落的诗句方块，在物理互动中体验诗词之美</text>
+      <button class="start-btn" bindtap="startGame">开始游戏</button>
+    </view>
+
+    <view wx:else class="drop-game">
+      <!-- 诗句预览 -->
+      <view wx:if="{{showPreview}}" class="preview-overlay">
+        <view class="preview-content">
+          <text class="preview-line">{{previewLines[0]}}</text>
+          <text class="preview-line">{{previewLines[1]}}</text>
+        </view>
+      </view>
+
+      <!-- 游戏画布 -->
+      <canvas
+        class="game-canvas"
+        canvas-id="gameCanvas"
+      ></canvas>
+
+      <!-- 游戏暂停遮罩 -->
+      <view wx:if="{{isPaused}}" class="pause-overlay">
+        <view class="pause-content">
+          <text class="pause-title">游戏暂停</text>
+          <button class="resume-btn" bindtap="resumeGame">继续游戏</button>
+        </view>
+      </view>
+
+      <!-- 游戏结束遮罩 -->
+      <view wx:if="{{gameOver}}" class="game-over-overlay">
+        <view class="game-over-content">
+          <text class="game-over-title">诗词堆积如山，游戏结束</text>
+          <text class="final-score">最终得分: {{score}}</text>
+          <view class="game-over-actions">
+            <button class="restart-btn" bindtap="restartGame">重新开始</button>
+            <button class="menu-btn" bindtap="backToMenu">返回菜单</button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 控制按钮 -->
+      <view class="game-controls">
+        <button class="control-btn pause-btn" bindtap="togglePause">
+          {{isPaused ? '▶️' : '⏸️'}}
+        </button>
+      </view>
+
+      <!-- 输入区域 - 移到游戏区域内部 -->
+      <view wx:if="{{gameStarted && !gameOver}}" class="input-area-embedded">
+        <input
+          class="poem-input"
+          placeholder="输入前一句或后一句以消除..."
+          value="{{inputValue}}"
+          bindinput="onInputChange"
+          bindconfirm="checkInput"
+        />
+        <button class="submit-btn" bindtap="checkInput">➤</button>
+        <button class="hint-btn" bindtap="useHint">💡</button>
+      </view>
+
+      <!-- 提示信息 - 移到游戏区域内部 -->
+      <view wx:if="{{gameStarted && !gameOver}}" class="hint-area-embedded">
+        <text class="hint-text">{{hintText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

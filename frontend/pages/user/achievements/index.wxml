@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="header">
+    <text class="title">用户成就</text>
+  </view>
+  <view class="content">
+    <view class="achievements-area">
+      <text class="description">用户成就内容</text>
+    </view>
+  </view>
+</view>

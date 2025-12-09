@@ -1,0 +1,237 @@
+<view class="container">
+  <!-- 主界面 -->
+  <scroll-view class="main-screen" scroll-y="true" wx:if="{{currentScreen === 'main'}}">
+    <view class="header">
+      <view class="title">诗词对战</view>
+      <view class="subtitle">比拼诗词功底，挑战反应速度</view>
+    </view>
+
+    <view class="mode-selector">
+      <view class="mode-title">选择对战模式</view>
+
+      <!-- 好友对战 -->
+      <view class="mode-card" bindtap="selectFriendBattle">
+        <view class="mode-icon">👥</view>
+        <view class="mode-name">好友对战</view>
+        <view class="mode-desc">邀请好友一起PK</view>
+        <view class="mode-arrow">→</view>
+      </view>
+
+      <!-- 随机匹配 -->
+      <view class="mode-card" bindtap="selectRandomMatch">
+        <view class="mode-icon">🎲</view>
+        <view class="mode-name">随机匹配</view>
+        <view class="mode-desc">匹配水平相近的对手</view>
+        <view class="mode-arrow">→</view>
+      </view>
+
+      <!-- 亲子模式 -->
+      <view class="mode-card" bindtap="selectFamilyMode">
+        <view class="mode-icon">👨‍👩‍👧‍👦</view>
+        <view class="mode-name">亲子模式</view>
+        <view class="mode-desc">家长与孩子互动对战</view>
+        <view class="mode-arrow">→</view>
+      </view>
+
+      <!-- 人机对战 -->
+      <view class="mode-card" bindtap="selectAIBattle">
+        <view class="mode-icon">🤖</view>
+        <view class="mode-name">人机对战</view>
+        <view class="mode-desc">与AI进行练习对战</view>
+        <view class="mode-arrow">→</view>
+      </view>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="stats-section">
+      <view class="stats-title">我的战绩</view>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <view class="stat-value">{{userStats.totalBattles || 0}}</view>
+          <view class="stat-label">总对战</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{userStats.wins || 0}}</view>
+          <view class="stat-label">胜利</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{userStats.winRate || 0}}%</view>
+          <view class="stat-label">胜率</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{userStats.points || 0}}</view>
+          <view class="stat-label">积分</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 创建房间界面 -->
+  <view class="create-room-screen" wx:if="{{currentScreen === 'create-room'}}">
+    <view class="room-header">
+      <button class="back-btn" bindtap="goBack">← 返回</button>
+      <view class="room-title">创建房间</view>
+    </view>
+
+    <view class="room-code-section">
+      <view class="code-display">{{roomCode}}</view>
+      <view class="code-desc">请将房间码分享给好友</view>
+
+      <button class="share-btn" open-type="share">
+        <view class="share-icon">📱</view>
+        <view class="share-text">分享给好友</view>
+      </button>
+    </view>
+
+    <view class="waiting-section">
+      <view class="waiting-title">等待好友加入...</view>
+      <view class="waiting-animation">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+
+      <view class="room-info">
+        <view class="info-item">
+          <view class="info-label">房间码:</view>
+          <view class="info-value">{{roomCode}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">难度等级:</view>
+          <view class="info-value">{{difficultyText}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">创建时间:</view>
+          <view class="info-value">{{createTime}}</view>
+        </view>
+      </view>
+
+      <button class="cancel-btn" bindtap="cancelRoom">取消房间</button>
+    </view>
+  </view>
+
+  <!-- 对战界面 -->
+  <view class="battle-screen" wx:if="{{currentScreen === 'battle'}}">
+    <!-- 顶部信息 -->
+    <view class="battle-header">
+      <view class="player-info player1">
+        <image class="player-avatar" src="{{player1.avatar}}" />
+        <view class="player-details">
+          <view class="player-name">{{player1.name}}</view>
+          <view class="player-score">{{player1.score}}分</view>
+        </view>
+      </view>
+
+      <view class="vs-section">
+        <view class="vs-text">VS</view>
+        <view class="round-info">第{{currentRound}}/5轮</view>
+      </view>
+
+      <view class="player-info player2">
+        <image class="player-avatar" src="{{player2.avatar}}" />
+        <view class="player-details">
+          <view class="player-name">{{player2.name}}</view>
+          <view class="player-score">{{player2.score}}分</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 倒计时条 -->
+    <view class="timer-bar" wx:if="{{!battleEnded && currentPlayerId === myPlayerId}}">
+      <view class="timer-fill" style="width: {{timeProgress}}%"></view>
+      <view class="timer-text">{{timeLeft}}秒</view>
+    </view>
+
+    <!-- 当前状态提示 -->
+    <view class="status-section" wx:if="{{!battleEnded}}">
+      <view class="status-text" wx:if="{{currentPlayerId === myPlayerId}}">
+        轮到你答题了！
+      </view>
+      <view class="status-text" wx:else>
+        对方正在思考中...
+      </view>
+    </view>
+
+    <!-- 题目区域 -->
+    <view class="question-section" wx:if="{{currentQuestion && !battleEnded}}">
+      <view class="question-type">{{currentQuestion.type}}</view>
+      <view class="question-content">
+        <text>{{currentQuestion.content}}</text>
+      </view>
+      <view class="question-hint" wx:if="{{currentQuestion.hint}}">
+        提示：{{currentQuestion.hint}}
+      </view>
+    </view>
+
+    <!-- 选项区域 -->
+    <view class="options-section" wx:if="{{currentOptions.length > 0 && currentPlayerId === myPlayerId && !battleEnded}}">
+      <view class="option-item {{item.selected ? 'selected' : ''}}"
+            wx:for="{{currentOptions}}"
+            wx:key="index"
+            bindtap="selectOption"
+            data-index="{{index}}">
+        <view class="option-letter">{{String.fromCharCode(65 + index)}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <!-- 道具栏 -->
+    <view class="props-section" wx:if="{{currentPlayerId === myPlayerId && !battleEnded}}">
+      <view class="props-title">道具</view>
+      <view class="props-list">
+        <view class="prop-item {{item.used ? 'used' : ''}}"
+              wx:for="{{availableProps}}"
+              wx:key="type"
+              bindtap="useProp"
+              data-type="{{item.type}}">
+          <view class="prop-icon">{{item.icon}}</view>
+          <view class="prop-name">{{item.name}}</view>
+          <view class="prop-count">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 对战结果 -->
+    <view class="battle-result" wx:if="{{battleEnded}}">
+      <view class="result-title {{winnerId === myPlayerId ? 'win' : 'lose'}}">
+        {{winnerId === myPlayerId ? '胜利！' : '惜败！'}}
+      </view>
+
+      <view class="result-stats">
+        <view class="result-player">
+          <image class="result-avatar" src="{{player1.avatar}}" />
+          <view class="result-info">
+            <view class="result-name">{{player1.name}}</view>
+            <view class="result-score">{{player1.score}}分</view>
+            <view class="result-correct">{{player1.correct}}题正确</view>
+          </view>
+        </view>
+
+        <view class="result-divider">VS</view>
+
+        <view class="result-player">
+          <image class="result-avatar" src="{{player2.avatar}}" />
+          <view class="result-info">
+            <view class="result-name">{{player2.name}}</view>
+            <view class="result-score">{{player2.score}}分</view>
+            <view class="result-correct">{{player2.correct}}题正确</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-buttons">
+        <button class="result-btn" bindtap="playAgain">再来一局</button>
+        <button class="result-btn secondary" bindtap="backToMain">返回主页</button>
+        <button class="result-btn share" open-type="share">分享战绩</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载界面 -->
+  <view class="loading-screen" wx:if="{{currentScreen === 'loading'}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">{{loadingText}}</view>
+    </view>
+  </view>
+</view>

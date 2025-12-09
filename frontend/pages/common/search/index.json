@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "搜索诗词",
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "pagination": "/components/pagination/index"
+  }
+}
